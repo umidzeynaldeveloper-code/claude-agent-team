@@ -83,8 +83,6 @@ Böyük iş başlayanda (Rauf işə düşəndə və ya ən azı 3 agent qoşulan
 
 Fiqurlar öz aralarında yalnız real addımlardan danışır ("server.js faylını dəyişdim"). Real addım yoxdursa, susurlar. Zarafatlar yalnız stolüstü futbolda, tək dayananda və rəhbər çağıranda qalır (`dialogs.json`).
 
-**Orxanın fiquru:** masası, iclasdakı yeri və kartı hazırdır, şəkilləri hələ yoxdur. `img` qovluğuna 10 şəffaf fonlu PNG qoyulanda fiqur özü görünür: `app_walk`, `app_cup`, `app_rest`, `app_back`, `app_rep`, `app_rs`, `app_ff`, `app_fb`, `app_win`, `app_st`. Nümunə kimi eyni adlı `dev_` şəkillərinə baxın: poza və ölçü eyni, üz fərqli olmalıdır.
-
 Panel Claude-un bu kompüterdəki sessiya qeydlərini oxuyur (agentin rolu, tapşırığın qısa adı, layihənin adı, əmrin vaxtı, əmrdə çəkilən agent adları, faylın adı, işlədilən əmrin qısa izahı və plan addımı). Yazdığınız mesajların və cavabların mətnini göstərmir. Ekranı başqasına göstərəndə nəzərə alın ki, fayl və tapşırıq adları görünür.
 
 ## Silmək

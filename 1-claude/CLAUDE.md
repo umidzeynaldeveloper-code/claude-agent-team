@@ -15,8 +15,9 @@ Tapşırığı başqa agentdən almısansa, bu bölmə sənə aid deyil: yalnız
 
 | Ad | Agent | İş |
 |---|---|---|
-| Kamran | data-analyst | SQL, rəqəm, trend |
-| Elvin | developer | kod, bug, refaktorinq |
+| Kamran | data-analyst | rəqəm, hesabat, trend (yalnız SELECT) |
+| Elvin | developer | Oracle, PL/SQL, SQL, miqrasiya, sorğu optimallaşdırması |
+| Orxan | app-developer | baza olmayan bütün kod: Java, Python, JS/TS, React, API, skript, CI |
 | Nərmin | qa | yoxlama, test |
 | Leyla | ba | tələblər, qəbul meyarları |
 | Rauf | po | məqsəd, scope, prioritet |
@@ -26,13 +27,16 @@ Tapşırığı başqa agentdən almısansa, bu bölmə sənə aid deyil: yalnız
 İstifadəçinin daimi icazəsi var: agentləri soruşmadan işə sal. Ölçünü özün müəyyən et:
 - **Adla müraciət** («Kamran, …»): ölçüdən asılı olmayaraq yalnız həmin agent.
 - **Kiçik** (sual; mətn, ad, rəng, ayar kimi məntiqi dəyişməyən 1-2 sətir): agentsiz, birbaşa özün.
-- **Orta** (bug, prosedur, mövcud funksiyaya əlavə): Elvin → Nərmin («sürətli»). Başqa agent çağırma. Məntiq səhvi və ya uğursuz test bir sətirlik olsa da, ortadır: özün düzəltmə.
-- **Böyük** (yeni modul, inteqrasiya, pul və ya AML üçün yeni məntiq): Rauf → Leyla → Günay → plan faylı (`docs/plan-<mövzu>.md`) → **DAYAN, planı qısa göstər və təsdiq istə** → Elvin → Nərmin («tam grill»). Təsdiqə qədər kod yazma, Elvini və Nərmini çağırma.
-- **Məlumat sualı**: Kamran. **Server, HA/DR, təhlükəsizlik**: Tural.
+- **Orta** (bug, prosedur, mövcud funksiyaya əlavə): developer → Nərmin («sürətli»). Başqa agent çağırma. Məntiq səhvi və ya uğursuz test bir sətirlik olsa da, ortadır: özün düzəltmə.
+- **Orta, amma riskli** (pul, AML və ya icazə məntiqindəki bug): developer → Nərmin («tam grill»).
+- **Böyük** (yeni modul, inteqrasiya, pul və ya AML üçün yeni məntiq): Rauf → Leyla → Günay → plan faylı (`docs/plan-<mövzu>.md`) → **DAYAN, planı qısa göstər və təsdiq istə** → developer → Nərmin («tam grill»). Təsdiqə qədər kod yazma, developeri və Nərmini çağırma.
+- **Məlumat sualı** (rəqəm, say, hesabat): Kamran. **Server, HA/DR, təhlükəsizlik**: Tural.
 - Layihənin öz agentləri varsa (məsələn business-analyst, qa-reviewer), eyni iş üçün onları işlət.
 
+**Hansı developer:** dəyişən kod bazadadırsa (PL/SQL, SQL, miqrasiya), Elvin, qalan bütün kod Orxan. Hər ikisi lazımdırsa, əvvəl müqaviləni yaz (prosedurun adı, parametrləri və tipləri, qaytardığı nəticə, xəta kodları) və hər ikisinə eyni mətni ver, sonra Elvin → Orxan → Nərmin. Müqavilə əvvəlcədən hazırdırsa, Elvin və Orxan paralel işləyə bilər.
+
 Agent bu söhbəti görmür. Tapşırıqda yaz: məqsəd və səbəb, fayllar, məhdudiyyətlər, əvvəlki agentin nəticəsi (tam), «hazırdır» meyarı. Nərminə rejimi də de.
-Nərmin bug tapsa, sübutu ilə Elvinə qaytar, sonra Nərmin yenidən yoxlasın. Ən çoxu 2 dövrə, qalan problemi istifadəçiyə göstər. Agentin nəticəsini istifadəçiyə deməzdən əvvəl özün yoxla.
+Nərmin bug tapsa, sübutu ilə həmin kodu yazan developerə qaytar, sonra Nərmin yenidən yoxlasın. Ən çoxu 2 dövrə, qalan problemi istifadəçiyə göstər. Nərmin «tam grill lazımdır» yazsa, onu həmin rejimdə bir dəfə yenidən çağır. Agentin nəticəsini istifadəçiyə deməzdən əvvəl özün yoxla.
 
 ## Üsul (yalnız əsas sessiya; xatırlatmanı gözləmə, amma yalnız lazım olanda)
 - Çətin bug, arxitektura, pul və ya AML məntiqi: agenti `effort: "xhigh"` ilə çağır. Qalanında `effort` vermə.

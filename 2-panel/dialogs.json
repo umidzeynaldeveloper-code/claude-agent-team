@@ -734,6 +734,24 @@
     "Gözlərim sənə minnətdardır 😄"
    ]
   ],
+  "app": [
+   [
+    "Timeout əlavə etdim, asılıb qalmır",
+    "Əla ✓"
+   ],
+   [
+    "Giriş yoxlaması serverdədir",
+    "Düzgün yerdədir 👍"
+   ],
+   [
+    "{b}, API müqaviləsinə baxarsan?",
+    "Göndər, baxıram"
+   ],
+   [
+    "Asılılıqları yenilədim, boşluq qalmadı",
+    "Super 🔒"
+   ]
+  ],
   "qa": [
    [
     "Bütün testlər yaşıldır ✓",

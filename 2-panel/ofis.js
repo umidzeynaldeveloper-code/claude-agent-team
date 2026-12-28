@@ -9,11 +9,11 @@ const http = require('http'), fs = require('fs'), path = require('path'), os = r
 const PORT = Number(process.env.AGENT_OFFICE_PORT || 4777);
 const ROOT = process.env.AGENT_OFFICE_ROOT || path.join(os.homedir(), '.claude', 'projects');
 const LOOKBACK_MS = 24 * 3600e3;   // son 1 günün agentləri
-const ROLES = ['po', 'ba', 'da', 'sa', 'ea', 'dev', 'qa'];
+const ROLES = ['po', 'ba', 'da', 'sa', 'ea', 'dev', 'qa', 'app'];
 const STALE_MS = 30 * 60e3;        // 30 dəqiqə heç nə yazmayan agent "yarımçıq" sayılır
 const ROLE = {
   po: 'po', 'product-owner': 'po', ba: 'ba', 'business-analyst': 'ba', 'data-analyst': 'da',
-  'solution-architect': 'sa', 'enterprise-architect': 'ea', developer: 'dev', qa: 'qa', 'qa-reviewer': 'qa',
+  'solution-architect': 'sa', 'enterprise-architect': 'ea', developer: 'dev', 'app-developer': 'app', qa: 'qa', 'qa-reviewer': 'qa',
 };
 const ORDER_STALE_MS = 10 * 60e3;  // 10 dəqiqə heç nə yazılmayan əmr dayanmış sayılır
 const GRACE_MS = 15e3;             // əmr bitəndən sonra komanda bu qədər masada qalır
@@ -63,11 +63,12 @@ function factOf(b) {
   const step = (Array.isArray(i.items) ? i.items : Array.isArray(i.todos) ? i.todos : []).find(x => x && x.status === 'in_progress');
   return step && step.content ? [`İndiki addım: ${cutTo(step.content, 44)}`, `Bu addımı gördük: ${cutTo(step.content, 44)}`] : null;
 }
+const SQL_FILE = /\.(sql|pks|pkb|pkg|pck|pls|plb|plsql|prc|fnc|trg|vw|tps|tpb|typ|ddl|dml)$/i;      // baza kodu: Elvin, qalanı: Orxan
 // Claude-un indi etdiyi addım → həmin işin sahibi olan rol (yalnız alətin adından, məzmun göstərilmir)
 function stepOf(b) {
   const n = String(b.name || ''), cmd = String((b.input || {}).command || '');
   if (/^(Agent|Task)$/.test(n)) return ['po', 'işi bölüşdürür'];
-  if (/^(Edit|Write|NotebookEdit)$/.test(n)) return ['dev', 'kod yazır'];
+  if (/^(Edit|Write|NotebookEdit)$/.test(n)) return SQL_FILE.test(String((b.input || {}).file_path || '')) ? ['dev', 'SQL yazır'] : ['app', 'kod yazır'];
   if (/^(Bash|PowerShell)$/.test(n)) return /\b(test|pytest|jest|vitest|lint)\b/.test(cmd) ? ['qa', 'testləri işlədir'] : ['dev', 'komanda işlədir'];
   if (/browser|chrome|computer|preview/i.test(n)) return ['qa', 'nəticəni yoxlayır'];
   if (/jira|confluence|atlassian|docs|notion/i.test(n)) return ['ba', 'tələblərə baxır'];
@@ -225,8 +226,8 @@ function status() {
       else if (role === 'po' && o.end > Date.parse(cur.at || 0)) out.po = { ...cur, state: 'report', at: new Date(o.end).toISOString(), report: tag + (o.stale ? 'Əmr yarımçıq qaldı' : `Əmr icra olundu, ${dur(o.end - o.start)}`) };
       else if (now - o.end < GRACE_MS && cur.state !== 'report') out[role] = { ...cur, state: 'ready', at: new Date(o.end).toISOString(), task: 'Masadadır, tapşırığa hazırdır' };
     }
-    // böyük iş: Rauf adla çağırılmadan işə düşüb və ya ən azı 3 agent qoşulub → paneldə qısa iclas (yalnız görüntü)
-    const big = active.find(x => (x.spawned.includes('po') && !x.roles.includes('po')) || x.spawned.length >= 3);
+    // böyük iş: Rauf adla çağırılmadan işə düşüb və ya ən azı 3 agent qoşulub (iki developer bir sayılır) → paneldə qısa iclas (yalnız görüntü)
+    const big = active.find(x => (x.spawned.includes('po') && !x.roles.includes('po')) || new Set(x.spawned.map(r => r === 'app' ? 'dev' : r)).size >= 3);
     out._order = { active: active.length, since: new Date(o.start).toISOString(), big: big ? new Date(big.start).toISOString() : undefined };
     // başqa işin addımları qarışmasın: yalnız icra olunan əmrlər, boş vaxt isə yalnız sonuncu əmr
     if (active.length) for (const role of ROLES) if (out[role] && out[role].state !== 'working') delete out[role].facts;
@@ -258,6 +259,16 @@ function events() {
   return ev.sort((a, b) => a.at < b.at ? -1 : 1).map(e => JSON.stringify(e)).join('\n');
 }
 
+// Sonradan əlavə olunan fiqurun şəkilləri (img/<rol>_<poza>.png): eni / hündürlüyü. Hamısı yoxdursa, panel fiquru göstərmir, yalnız kartı göstərir.
+function figures() {
+  const out = {};
+  for (const f of list(path.join(__dirname, 'img'))) {
+    const m = /^(app)_([a-z]+)\.png$/.exec(f.name); if (!m) continue;
+    try { const b = fs.readFileSync(path.join(__dirname, 'img', f.name)); (out[m[1]] = out[m[1]] || {})[m[2]] = b.readUInt32BE(16) / b.readUInt32BE(20); } catch { /* oxunmayan şəkil yoxdur sayılır */ }
+  }
+  return out;
+}
+
 const TYPES = { '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg' };
 const STATIC = /^\/(config\.json|dialogs\.json|img\/[a-z_]+\.(?:png|jpg))$/;   // yalnız bu fayllar verilir
 
@@ -273,6 +284,7 @@ const server = http.createServer((req, res) => {
   try {
     if (p === '/') return send('text/html', fs.readFileSync(path.join(__dirname, 'index.html')));
     if (p === '/status.json') return send('application/json', JSON.stringify(status()));
+    if (p === '/figures.json') return send('application/json', JSON.stringify(figures()));
     if (p === '/events.jsonl') return send('text/plain', events());
     if (STATIC.test(p)) return send(TYPES[path.extname(p)], fs.readFileSync(path.join(__dirname, p)));
   } catch (e) { console.error(e.message); res.writeHead(500); return res.end(); }

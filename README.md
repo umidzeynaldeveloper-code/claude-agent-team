@@ -1,6 +1,6 @@
 # Agent komandası: quraşdırma
 
-7 agent: Kamran (data analitik), Elvin (developer), Nərmin (QA), Leyla (biznes analitik), Rauf (product owner), Günay (solution arxitekt), Tural (enterprise arxitekt).
+8 agent: Kamran (data analitik), Elvin (Oracle / PL/SQL developer), Orxan (tətbiq developeri), Nərmin (QA), Leyla (biznes analitik), Rauf (product owner), Günay (solution arxitekt), Tural (enterprise arxitekt).
 
 Lazımdır: Claude Code (Claude proqramının Code bölməsi və ya terminal). Administrator hüququ lazım deyil.
 
@@ -18,12 +18,13 @@ Lazımdır: Claude Code (Claude proqramının Code bölməsi və ya terminal). A
 
 | Paketdə | Hara |
 |---|---|
-| `1-claude\agents\*.md` (7 fayl) | `.claude\agents\` |
-| `1-claude\skills\ba`, `po`, `qa` | `.claude\skills\` |
+| `1-claude\agents\*.md` (8 fayl: `app-developer`, `ba`, `data-analyst`, `developer`, `enterprise-architect`, `po`, `qa`, `solution-architect`) | `.claude\agents\` |
+| `1-claude\skills\ba`, `plsql`, `po`, `qa` | `.claude\skills\` |
 | `1-claude\CLAUDE.md` | `.claude\CLAUDE.md` |
 
 - `.claude\CLAUDE.md` sizdə artıq varsa, üstündən yazmayın: paketdəki mətni sonuna əlavə edin.
-- `ba`, `po`, `qa` skill-lərini mütləq köçürün, həmin üç agent onlara əsaslanır.
+- `ba`, `plsql`, `po`, `qa` skill-lərini mütləq köçürün: Leyla, Elvin, Rauf və Nərmin onlara əsaslanır.
+- Köhnə versiyadan keçirsinizsə, `developer.md`, `qa.md`, `skills\qa` və `CLAUDE.md` də yenilənməlidir. Öz baza adlarınızı `tools:` sətrində saxlayın.
 
 Sonra Claude-da **yeni sessiya** açın. Yoxlamaq üçün yazın: `Kamran və Nərmin kimdir?`
 
@@ -33,14 +34,27 @@ Sadəcə tapşırığı yazın, Claude işin ölçüsünə görə özü bölür:
 | Tapşırıq | Kim işləyir |
 |---|---|
 | Sual, 1-2 sətirlik mətn və ya ayar | heç bir agent, Claude özü |
-| Bug, mövcud funksiyaya əlavə | Elvin → Nərmin (sürətli yoxlama) |
-| Yeni modul, inteqrasiya, pul və ya AML məntiqi | Rauf → Leyla → Günay → plan → **sizin təsdiqiniz** → Elvin → Nərmin (tam grill) |
-| Məlumat sualı | Kamran |
+| Bug, mövcud funksiyaya əlavə: baza (PL/SQL, SQL, miqrasiya) | Elvin → Nərmin (sürətli yoxlama) |
+| Bug, mövcud funksiyaya əlavə: qalan bütün kod | Orxan → Nərmin (sürətli yoxlama) |
+| Həm baza, həm tətbiq (prosedur və onu çağıran API) | aralarındakı müqavilə → Elvin → Orxan → Nərmin |
+| Pul, AML və ya icazə məntiqində bug | Elvin və ya Orxan → Nərmin (tam grill) |
+| Yeni modul, inteqrasiya, pul və ya AML məntiqi | Rauf → Leyla → Günay → plan → **sizin təsdiqiniz** → Elvin və / və ya Orxan → Nərmin (tam grill) |
+| Məlumat sualı (rəqəm, say, hesabat) | Kamran |
 | Server, HA/DR, təhlükəsizlik | Tural |
 | "Kamran, bazada say", "Nərmin, bunu yoxla" | birbaşa adını çəkdiyiniz agent |
 
 - Ümumi qaydalar yalnız `CLAUDE.md`-dədir, agent fayllarında rolun öz standartı qalır. Ona görə `CLAUDE.md`-ni köçürmədən agentlər natamam işləyir.
-- Elvin baza alətlərinə malik deyil, `sqlplus`, `psql` kimi baza klientləri də onun üçün bloklanıb. Bu, tam zəmanət deyil: əsas qoruma bazada yalnız oxuma hüququdur. Blok Windows-da Git Bash tələb edir.
+- Yeni agent və skill yalnız yeni sessiyada görünür.
+
+### Təşkilatın öz PL/SQL qaydaları
+`plsql` skill-i ümumi Oracle qaydalarıdır. Öz ad standartınızı, xəta kodlarınızı və sxem qaydalarınızı `.claude\skills\plsql\yerli.md` faylına yazın: Elvin onu işdən əvvəl oxuyur. Bu fayl yalnız sizin kompüterinizdə qalır, `.gitignore`-dadır, repoya qoymayın.
+
+### Baza bloku
+Elvin və Orxanda baza aləti yoxdur, `sqlplus`, `sql`, `psql` kimi klientləri də əmrdən başlada bilmirlər.
+
+**Bu blok tam qoruma deyil.** Python, Java, tətbiqin özü və ya başqa skript vasitəsilə qoşulmanı tutmur. **Əsas qoruma bazada yalnız SELECT hüququ olan istifadəçidir**: agentlərin çata biləcəyi yerdə başqa hüquqlu istifadəçinin parolunu saxlamayın. Blok Windows-da Git Bash tələb edir. Mətndə `|` və ya `;` işarəsindən dərhal sonra klient adı gəlsə (`grep -E "a|sqlplus"`), zərərsiz əmr də bloklana bilər.
+
+Yoxlamaq: `node --test tests/db-block.test.js`. Bölgünün sınaq nəticələri: `tests/routing.md`.
 - Agentlər Claude limitinizi daha tez xərcləyir. Avtomatik verilməsini istəmirsinizsə, `CLAUDE.md`-də "İstifadəçinin daimi icazəsi var: agentləri soruşmadan işə sal." cümləsini silin.
 
 ## Baza, Jira və GitLab
@@ -59,17 +73,19 @@ Brauzerdə http://localhost:4777 açılır. Yalnız sizin kompüterinizdə gör�
 Mikrofon düyməsini işlətməyin: səsi brauzer öz serverinə göndərə bilər. Əmri yazmaq eyni işi görür.
 
 Komanda boş vaxt masasında oturur, arada həmkarının yanına gedir. Claude-a istənilən tapşırığı yazan kimi hərəkətə keçir:
-- **icrada**: Rauf (PO) tapşırığı rəhbərdən alır, ona əmrdə adını çəkdiyiniz agentlər və Claude-un indiki addımına uyğun rol qoşulur (axtarış: Kamran, kod: Elvin, yoxlama: Nərmin). Bu işi əsas Claude görür, panel onu rol kimi göstərir;
+- **icrada**: Rauf (PO) tapşırığı rəhbərdən alır, ona əmrdə adını çəkdiyiniz agentlər və Claude-un indiki addımına uyğun rol qoşulur (axtarış: Kamran, SQL faylı: Elvin, başqa kod: Orxan, yoxlama: Nərmin). Bu işi əsas Claude görür, panel onu rol kimi göstərir;
 - **işləyir**: Claude-un həqiqətən işə saldığı agent;
 - **hazırdır**: masasında oturub tapşırıq gözləyən.
 
 İş bitəndə Rauf rəhbərə hesabata gedir, qalanlar masasında növbəti tapşırığı gözləyir.
 
-Böyük iş başlayanda (Rauf işə düşəndə və ya ən azı 3 agent qoşulanda) hamı bir dəfə iclas otağına yığışır, rəhbər iki cümlə deyir və hər kəs masasına qayıdır. Bu yalnız görüntüdür: agent işə salmır, token xərcləmir.
+Böyük iş başlayanda (Rauf işə düşəndə və ya ən azı 3 agent qoşulanda, iki developer bir sayılır) hamı bir dəfə iclas otağına yığışır, rəhbər iki cümlə deyir və hər kəs masasına qayıdır. Bu yalnız görüntüdür: agent işə salmır, token xərcləmir.
 
 Fiqurlar öz aralarında yalnız real addımlardan danışır ("server.js faylını dəyişdim"). Real addım yoxdursa, susurlar. Zarafatlar yalnız stolüstü futbolda, tək dayananda və rəhbər çağıranda qalır (`dialogs.json`).
+
+**Orxanın fiquru:** masası, iclasdakı yeri və kartı hazırdır, şəkilləri hələ yoxdur. `img` qovluğuna 10 şəffaf fonlu PNG qoyulanda fiqur özü görünür: `app_walk`, `app_cup`, `app_rest`, `app_back`, `app_rep`, `app_rs`, `app_ff`, `app_fb`, `app_win`, `app_st`. Nümunə kimi eyni adlı `dev_` şəkillərinə baxın: poza və ölçü eyni, üz fərqli olmalıdır.
 
 Panel Claude-un bu kompüterdəki sessiya qeydlərini oxuyur (agentin rolu, tapşırığın qısa adı, layihənin adı, əmrin vaxtı, əmrdə çəkilən agent adları, faylın adı, işlədilən əmrin qısa izahı və plan addımı). Yazdığınız mesajların və cavabların mətnini göstərmir. Ekranı başqasına göstərəndə nəzərə alın ki, fayl və tapşırıq adları görünür.
 
 ## Silmək
-`.claude\agents`-dən 7 faylı, `.claude\skills`-dən `ba`, `po`, `qa` qovluqlarını, `.claude\CLAUDE.md`-dən komanda mətnini, `agent-office` qovluğunu silin.
+`.claude\agents`-dən yuxarıdakı 8 faylı, `.claude\skills`-dən `ba`, `plsql`, `po`, `qa` qovluqlarını (`plsql\yerli.md`-də öz qaydalarınız varsa, əvvəl saxlayın), `.claude\CLAUDE.md`-dən komanda mətnini, `agent-office` qovluğunu silin.

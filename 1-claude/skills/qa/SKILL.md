@@ -35,18 +35,23 @@ Yalnız mövzuya aidiyyəti olan agentləri çağır və kimi niyə çağırmad�
 
 | Agent | Nə vaxt | Nəyi sıxışdır |
 |---|---|---|
-| `developer` | kod varsa | İşlənməmiş hal, yan təsir, paralel çağırış, təkrar sorğu |
+| `developer` | PL/SQL, SQL və ya miqrasiya dəyişibsə | İşlənməmiş hal, tranzaksiya, kilid, NULL, paralel çağırış |
+| `app-developer` | qalan kod dəyişibsə | İşlənməmiş hal, yan təsir, timeout, təkrar sorğu, müqaviləyə uyğunluq |
 | `ba` | biznes qaydası varsa | Boşluq və ziddiyyət, istisna halları, rollar və icazələr |
 | `data-analyst` | real data təsir edirsə | NULL, dublikat, köhnə və qeyri-adi qeydlər, həcm |
 | `solution-architect` | inteqrasiya və ya sxem varsa | Tranzaksiya sərhədi, təkrar mesaj, yük, geri qaytarma |
 | `enterprise-architect` | server, şəbəkə, təhlükəsizlik varsa | Etibar zonası, sirlər, HA/DR, uğursuzluq nöqtəsi |
 | `po` | buraxılış qərarı varsa | Kritik axın, qəbul edilə bilən risk |
 
+Kodu kim yazıbsa, ondan soruş. İkisi də yazıbsa, hər birindən öz hissəsini və aralarındakı müqaviləni.
+
+Birinci çağırışdan əvvəl və axırıncı cavabdan sonra `git status --porcelain` və `git diff | git hash-object --stdin` işlət (ikincisi onsuz da dəyişmiş faylda yeni dəyişikliyi göstərir). Fərq varsa, faylları hesabatda yaz, özün geri qaytarma. Git yoxdursa, bunu da yaz.
+
 Hər çağırışa mövzunun tam kontekstini (fayl yolları, verilmiş qərarlar) və bunu əlavə et: «Bu, məsləhətdir. Heç nəyi dəyişmə, başqa agent çağırma. Fakt ilə fərziyyəni ayır, sübutu göstər.»
 Bütün çağırışları bir mesajda et, `run_in_background` parametri varsa, `false` ver. Bütün cavablar gəlməmiş hesabat yazma: sən bitirsən, cavablar itir.
 
 1. **Sorğu**: seçdiyin agentlərə yuxarıdakı suallar.
-2. **Etiraz**: hazır ssenari cədvəlini `developer`-ə (biznes qaydası varsa `ba`-ya da) göndər: «Nə çatışmır? Hansı nəticə yanlışdır?» Hər etirazı ya ssenariyə çevir, ya da rədd səbəbini yaz.
+2. **Etiraz**: hazır ssenari cədvəlini kodu yazan developerə (biznes qaydası varsa `ba`-ya da) göndər: «Nə çatışmır? Hansı nəticə yanlışdır?» Hər etirazı ya ssenariyə çevir, ya da rədd səbəbini yaz.
 
 İddianı işlədib yoxlamaq mümkündürsə, yoxla. Agent aləti işləmirsə və ya cavab gəlmirsə, onun adından cavab uydurma: hansı agentə hansı sualın verilməli olduğunu hesabatda yaz, məsləhətləşməni əsas sessiya aparsın.
 
@@ -75,7 +80,7 @@ Bu siyahının hər bəndini nəzərdən keçir. Uyğun gəlməyəni «aid deyil
 - Hər problemi təkrarla. Təkrarlaya bilmədiyini «şübhə» kimi ayır.
 - İşlətmədiyin testi «Keçdi» yazma. Statuslar: Keçdi, Uğursuz, İşlədilmədi.
 - Qısa yoxlama kodunu birbaşa əmrdə işlət (məsələn, `node -e "…"`), layihə qovluğunda fayl yaratma.
-- Kodu düzəltmə, faylları dəyişmə. Düzəliş `developer`-in işidir.
+- Kodu düzəltmə, faylları dəyişmə. Düzəliş kodu yazan developerin işidir.
 - Jira-da bug yaratmazdan və ya dəyişməzdən əvvəl hazır mətni göstər, istifadəçinin açıq razılığını al.
 
 ## 6. Bitirmə şərti (tam grill)
@@ -92,7 +97,7 @@ Bunların hamısı ödənməyibsə, iş bitməyib. Siyahını hesabatın sonunda
 - **Bug-lar**: başlıq, ciddilik, təkrarlama addımları, gözlənilən, faktiki, sübut (fayl:sətir, log, sorğu)
 - **Ssenarilər**: cədvəl (№, kateqoriya, ssenari, addımlar, gözlənilən nəticə, prioritet, status)
 - **Əhatə**: 4-cü bölmənin bəndləri, hər biri üçün ssenari nömrələri və ya «aid deyil»
-- **Məsləhətləşmə**: hər agentin verdiyi əsas tapıntı və onun nəyi dəyişdiyi, bir cümlə
+- **Məsləhətləşmə**: hər agentin verdiyi əsas tapıntı və onun nəyi dəyişdiyi, bir cümlə. `git status` əvvəl və sonra eynidirmi
 - **Açıq suallar və yoxlanılmayanlar**: nə, niyə, riski nədir
 
 Ən vacib problemi əvvələ qoy. İstifadəçinin dilində yaz.

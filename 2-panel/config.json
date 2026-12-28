@@ -23,11 +23,15 @@
     },
     "dev": {
       "person": "Elvin",
-      "title": "Developer"
+      "title": "Oracle / PL/SQL developer"
     },
     "qa": {
       "person": "Nərmin",
       "title": "QA / yoxlayıcı"
+    },
+    "app": {
+      "person": "Orxan",
+      "title": "Tətbiq developeri"
     }
   },
   "agentTypes": {
@@ -37,6 +41,7 @@
     "solution-architect": "sa",
     "enterprise-architect": "ea",
     "developer": "dev",
+    "app-developer": "app",
     "qa-reviewer": "qa"
   }
 }

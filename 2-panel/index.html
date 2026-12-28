@@ -49,6 +49,7 @@
   .card .tm .now { flex-basis: 100%; }
   .card .txt { font-size: 12px; color: var(--muted); margin-top: 4px; overflow-wrap: anywhere; }
   .ava { width: 44px; height: 44px; border-radius: 50%; flex: none; background: #e9ecea no-repeat center -2px / 150% auto; border: 2px solid var(--line); }
+  .ava.ini { display: grid; place-items: center; color: #fff; font-size: 18px; }
   .legend { font-size: 12px; color: var(--muted); }
   .scr { display: block; width: 100%; max-width: 124px; aspect-ratio: 16 / 9; margin-top: 6px; border-radius: 4px; border: 3px solid #1b1b1b; background: #111; }
   button { font: inherit; font-size: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 8px; padding: 4px 10px; cursor: pointer; }
@@ -98,8 +99,9 @@ const ROLES = [
   { id: 'da',  person: 'Kamran', name: 'Data analitik',       color: '#4A6FA5', desk: { type: 'back', x: 465, y: 1100, w: 90, screen: [432, 891, 508, 928] } },
   { id: 'sa',  person: 'Günay',  name: 'Solution arxitekt',   color: '#7A5BA6', desk: { type: 'face', x: 683, bt: 800, w: 103, mon: [639, 852, 713, 883], dv: 884 } },
   { id: 'ea',  person: 'Tural',  name: 'Enterprise arxitekt', color: '#A0527A', desk: { type: 'patch', x: 428, y: 1190, patch: [350, 1118, 156, 157] } },
-  { id: 'dev', person: 'Elvin',  name: 'Developer',           color: '#B5651D', desk: { type: 'back', x: 628, y: 1535, w: 105, screen: [593, 1284, 681, 1324] } },
+  { id: 'dev', person: 'Elvin',  name: 'Oracle / PL/SQL developer', color: '#B5651D', desk: { type: 'back', x: 628, y: 1535, w: 105, screen: [593, 1284, 681, 1324] } },
   { id: 'qa',  person: 'Nərmin', name: 'QA / yoxlayıcı',      color: '#5E7D2F', desk: { type: 'face', x: 367, bt: 1580, w: 133, mon: [283, 1689, 389, 1732], dv: 1737 } },
+  { id: 'app', person: 'Orxan',  name: 'Tətbiq developeri',   color: '#2C7A9B', lane: -1, desk: { type: 'back', x: 587, y: 2066, w: 122, screen: [546, 1770, 648, 1814] } },
 ];
 // Ayarlar — config.json (hər kəs özünə uyğun dəyişir): rəhbərin adı, agentlərin adı və vəzifəsi
 const CFG = (() => { try { const x = new XMLHttpRequest(); x.open('GET', 'config.json?ts=' + Date.now(), false); x.send(); return x.status === 200 ? JSON.parse(x.responseText) : {}; } catch (e) { return {}; } })();
@@ -121,6 +123,11 @@ const ASPECT = {
   po_st: 0.343, da_st: 0.331, ea_st: 0.345, dev_st: 0.333, ba_st: 0.262, sa_st: 0.283, qa_st: 0.262,       // ayaq üstə çay içir: üzü sağa, yanındakına
   po_fb: 0.383, da_fb: 0.379, ea_fb: 0.395, dev_fb: 0.386, ba_fb: 0.321, sa_fb: 0.357, qa_fb: 0.338,       // stolun önündə, arxası bizə
 };
+// Orxanın şəkilləri ayrıca əlavə olunur (img/app_*.png, digər fiqurlarla eyni 10 poza). Biri belə çatmırsa, masası boş qalır, kartı və statusu işləyir.
+const POSES = ['walk', 'cup', 'rest', 'back', 'rep', 'rs', 'ff', 'win', 'st', 'fb'];
+const FIGURES = (() => { try { const x = new XMLHttpRequest(); x.open('GET', 'figures.json?ts=' + Date.now(), false); x.send(); return x.status === 200 ? JSON.parse(x.responseText) : {}; } catch (e) { return {}; } })();
+for (const id in FIGURES) for (const pose in FIGURES[id]) ASPECT[`${id}_${pose}`] = FIGURES[id][pose];
+const hasFigure = r => r.id !== 'app' || POSES.every(p => ASPECT[`app_${p}`]);
 const WOMEN = ['ba', 'sa', 'qa'];
 // Rəhbər otağı: qapı dəhliz tərəfdəki şüşə divardadır
 const BOSS_DOOR = { y: 640, out: [968, 640], in: [1035, 640] };
@@ -131,7 +138,7 @@ const REPORT = [
   // hesabat verən üzü rəhbərə dönük durur (sağ tərəfdəkilər güzgü əksi ilə): yanındakı sıra yandan (rs), masanın önündəki sıra arxası bizə (rep)
   { room: 'boss', x: 1060, y: 592, pose: 'rs' }, { room: 'boss', x: 1345, y: 592, pose: 'rs' }, { room: 'boss', x: 1070, y: 668, pose: 'rep' }, { room: 'boss', x: 1335, y: 668, pose: 'rep' },
   // hamı çağırılanda: əlavə yerlər (qapının yanı, sağ divar, masanın sağ küncü)
-  { room: 'boss', x: 1030, y: 630, pose: 'rs' }, { room: 'boss', x: 1400, y: 614, pose: 'rs' }, { room: 'boss', x: 1316, y: 630, pose: 'rep' },
+  { room: 'boss', x: 1030, y: 630, pose: 'rs' }, { room: 'boss', x: 1400, y: 614, pose: 'rs' }, { room: 'boss', x: 1316, y: 630, pose: 'rep' }, { room: 'boss', x: 1135, y: 672, pose: 'rep' },
 ];
 // Stolüstü futbol: oyun yeri istirahət zonasının cənubunda, şüşə arakəsmənin arxasındadır (dəhlizdən açıqdır).
 // far — stolun arxasında (ayaqları stolun arxasında qalır), near — stolla şüşə arasında. Ortadakı dirəyə düşməsinlər deyə yanlara çəkilib.
@@ -153,7 +160,7 @@ const MEET = {
   boss: meet(1402, 1872, 'walk', [1150, 1845], { clip: true }),
   ba: meet(1290, 1872, 'ff', [1150, 1845], { clip: true }), sa: meet(1512, 1872, 'ff', [1150, 1845], { clip: true }),
   ea: meet(1196, 1985, 'rs', [1150, 1960]), qa: meet(1664, 1985, 'rs', [1150, 2140], { flip: true }),
-  po: meet(1330, 2125, 'rep', [1150, 2140]), da: meet(1440, 2130, 'rep', [1150, 2140]), dev: meet(1550, 2125, 'rep', [1150, 2140]),
+  po: meet(1330, 2125, 'rep', [1150, 2140]), da: meet(1440, 2130, 'rep', [1150, 2140]), dev: meet(1550, 2125, 'rep', [1150, 2140]), app: meet(1222, 2128, 'rep', [1150, 2140]),
 };
 const MEET_LINES = ['Böyük işdir. Əvvəl plan: Rauf, Leyla, Günay', 'Təsdiqdən sonra Elvin yazır, Nərmin yoxlayır. Başladıq!'];
 // Həmkarının masasına gedəndə: stulun solunda, üzü ona durur
@@ -294,8 +301,8 @@ function want(f, to) {                      // statusdan gələn hədəf
 }
 
 const figs = {};
-ROLES.forEach((r, i) => {
-  const f = makeFigure(r.id, r.person, r.desk.patch || null); f.lane = lane(i); f.desk = r.desk;
+ROLES.filter(hasFigure).forEach((r, i) => {
+  const f = makeFigure(r.id, r.person, r.desk.patch || null); f.lane = lane(r.lane ?? i); f.desk = r.desk;
   f.g.addEventListener('click', () => select(r.id));
   figs[r.id] = f;
   const d = r.desk;
@@ -658,23 +665,36 @@ const CODE = [
   [['p', '}']],
 ];
 const CODE_COL = { k: '#cc7832', t: '#a9b7c6', f: '#ffc66d', c: '#9876aa', p: '#a9b7c6' };
-const CODE_LEN = CODE.reduce((n, l) => n + l.reduce((m, s) => m + s[1].length, 0), 0);
+const codeLen = code => code.reduce((n, l) => n + l.reduce((m, s) => m + s[1].length, 0), 0);
 const TESTS = ['CaseWorkflowTest', 'ScreeningApiTest', 'IdempotencyTest', 'AuditChainTest', 'WhitelistSyncTest', 'ReportsTest', 'MonitoringTest', 'AdminChangeTest'];
+const CODE_APP = [
+  [['k', 'export async function'], ['f', ' createPayment'], ['p', '(req, res) {']],
+  [['p', '  '], ['k', 'const'], ['p', ' body = schema.'], ['f', 'parse'], ['p', '(req.body);']],
+  [['p', '  '], ['k', 'if'], ['p', ' (!req.user.'], ['f', 'can'], ['p', '('], ['c', "'create'"], ['p', '))']],
+  [['p', '    '], ['k', 'return'], ['p', ' res.'], ['f', 'status'], ['p', '('], ['c', '403'], ['p', ').'], ['f', 'end'], ['p', '();']],
+  [['p', '  '], ['k', 'const'], ['p', ' out = '], ['k', 'await'], ['p', ' service.'], ['f', 'create'], ['p', '(body, {']],
+  [['p', '    timeout: '], ['c', '5000'], ['p', ',']],
+  [['p', '  });']],
+  [['p', '  res.'], ['f', 'status'], ['p', '('], ['c', '201'], ['p', ').'], ['f', 'json'], ['p', '(out);']],
+  [['p', '}']],
+];
+function codeScreen(t, file, code) {           // kod yazır
+  let shown = Math.floor(t * 16) % (codeLen(code) + 50), out = `<rect width="160" height="90" fill="#1e1f22"/><rect width="160" height="9" fill="#2b2d30"/><rect x="2" y="2" width="58" height="7" rx="1" fill="#1e1f22"/><text x="5" y="7.2" font-size="4.6" fill="#a9b7c6" ${MONO}>${file}</text>`;
+  let y = 16, cur = null;
+  code.forEach((line, i) => {
+    out += `<text x="3" y="${y}" font-size="4.6" fill="#606366" ${MONO}>${i + 1}</text>`;
+    let spans = '', typed = 0;
+    for (const [c, s] of line) { if (shown <= 0) break; const part = s.slice(0, shown); shown -= part.length; typed += part.length; spans += `<tspan fill="${CODE_COL[c]}">${esc(part)}</tspan>`; }
+    if (spans) out += `<text x="13" y="${y}" font-size="5" style="white-space:pre" ${MONO}>${spans}</text>`;
+    if (shown <= 0 && !cur) cur = [13 + typed * 3, y];
+    y += 6.6;
+  });
+  if (cur && Math.floor(t * 2) % 2) out += `<rect x="${cur[0]}" y="${cur[1] - 4.6}" width="0.9" height="5.6" fill="#ced0d6"/>`;
+  return out;
+}
 const SCREEN = {
-  dev(t) {                                   // kod yazır
-    let shown = Math.floor(t * 16) % (CODE_LEN + 50), out = `<rect width="160" height="90" fill="#1e1f22"/><rect width="160" height="9" fill="#2b2d30"/><rect x="2" y="2" width="58" height="7" rx="1" fill="#1e1f22"/><text x="5" y="7.2" font-size="4.6" fill="#a9b7c6" ${MONO}>ScreeningService.java</text>`;
-    let y = 16, cur = null;
-    CODE.forEach((line, i) => {
-      out += `<text x="3" y="${y}" font-size="4.6" fill="#606366" ${MONO}>${i + 1}</text>`;
-      let spans = '', typed = 0;
-      for (const [c, s] of line) { if (shown <= 0) break; const part = s.slice(0, shown); shown -= part.length; typed += part.length; spans += `<tspan fill="${CODE_COL[c]}">${esc(part)}</tspan>`; }
-      if (spans) out += `<text x="13" y="${y}" font-size="5" style="white-space:pre" ${MONO}>${spans}</text>`;
-      if (shown <= 0 && !cur) cur = [13 + typed * 3, y];
-      y += 6.6;
-    });
-    if (cur && Math.floor(t * 2) % 2) out += `<rect x="${cur[0]}" y="${cur[1] - 4.6}" width="0.9" height="5.6" fill="#ced0d6"/>`;
-    return out;
-  },
+  app: t => codeScreen(t, 'payments.ts', CODE_APP),
+  dev: t => codeScreen(t, 'ScreeningService.java', CODE),
   qa(t) {                                    // testləri işlədir
     const n = Math.floor(t / 0.8) % (TESTS.length + 5), k = Math.min(n, TESTS.length);
     let out = `<rect width="160" height="90" fill="#0d1117"/><text x="5" y="9" font-size="5" fill="#8b949e" ${MONO}>$ mvn test</text>`;
@@ -732,9 +752,9 @@ function paintScreens() {
   const t = performance.now() / 1000;
   for (const r of ROLES) {
     const f = figs[r.id];
-    const at = f.loc && f.loc.kind === 'seat' && !f.path.length;
+    const at = f && f.loc && f.loc.kind === 'seat' && !f.path.length;
     const busy = ['working', 'order'].includes(view(lastData[r.id] || {}));
-    if (f.screen) { f.screen.style.display = at ? '' : 'none'; if (at) f.screen.innerHTML = busy ? SCREEN[r.id](t) : WAIT_SCREEN(); }
+    if (f && f.screen) { f.screen.style.display = at ? '' : 'none'; if (at) f.screen.innerHTML = busy ? SCREEN[r.id](t) : WAIT_SCREEN(); }
   }
   document.querySelectorAll('svg.scr[data-id]').forEach(s => { s.innerHTML = SCREEN[s.dataset.id](t); });
 }
@@ -816,25 +836,24 @@ function render(data) {
     if (summoned[r.id] && summoned[r.id] > Date.now()) v = 'report'; else delete summoned[r.id];
     const f = figs[r.id];
     let to;
-    if (v === 'report') { const sp = reportSpot(r.id); if (sp) to = { kind: 'spot', spot: sp }; else v = 'idle'; }
+    if (v === 'report' && f) { const sp = reportSpot(r.id); if (sp) to = { kind: 'spot', spot: sp }; else v = 'idle'; }
     if (v !== 'report') freeReport(r.id);
-    if (meeting) f.activity = null;
+    if (meeting && f) f.activity = null;
     const atWork = v === 'working' || v === 'order';
-    if (f.activity && (f.activity.order ? !atWork : v !== 'idle' || deskOrder[r.id] || f.game)) f.activity = null;
-    if (atWork || v === 'ready') to = f.activity ? { kind: 'spot', spot: f.activity.spot } : { kind: 'seat', r };
-    if (v !== 'idle' && f.game) endGame(true);
-    if (v === 'idle') to = f.game ? { kind: 'spot', spot: FOOS[f.game] } : f.activity ? { kind: 'spot', spot: f.activity.spot } : { kind: 'seat', r };
+    if (f && f.activity && (f.activity.order ? !atWork : v !== 'idle' || deskOrder[r.id] || f.game)) f.activity = null;
+    if (f && (atWork || v === 'ready')) to = f.activity ? { kind: 'spot', spot: f.activity.spot } : { kind: 'seat', r };
+    if (f && v !== 'idle' && f.game) endGame(true);
+    if (f && v === 'idle') to = f.game ? { kind: 'spot', spot: FOOS[f.game] } : f.activity ? { kind: 'spot', spot: f.activity.spot } : { kind: 'seat', r };
     if (meeting) to = { kind: 'spot', spot: MEET[r.id] };
-    const waiting = v === 'idle' && deskOrder[r.id] && !f.game;
-    want(f, to);
-    f.g.setAttribute('class', 'agent ' + v + (selected === r.id ? ' sel' : ''));
+    const waiting = v === 'idle' && deskOrder[r.id] && !(f && f.game);
+    if (f) { want(f, to); f.g.setAttribute('class', 'agent ' + v + (selected === r.id ? ' sel' : '')); }
     const c = document.createElement('div');
     c.className = 'card' + (selected === r.id ? ' sel' : '');
     c.onclick = () => select(r.id);
     const when = s.at ? new Date(s.at).toLocaleTimeString('az-AZ', { hour: '2-digit', minute: '2-digit' }) : '';
     c.title = when ? 'Son dəyişiklik: ' + when : '';
     const txt = summoned[r.id] ? 'Sizin çağırışınızla gəlir' : waiting ? 'Sizin əmrinizlə masada oturub — tapşırıq verilməyib, gözləyir' : v === 'report' ? (s.report || '') : atWork || v === 'ready' ? (s.task || '') : (s.report ? 'Son hesabat: ' + s.report : 'Tapşırıq gözləyir');
-    c.innerHTML = `<div class="top"><span class="ava" style="background-image:url(img/${r.id}_rest.png);border-color:${r.color}"></span><span class="who"></span><span class="st ${v}">${summoned[r.id] ? 'çağırılıb' : waiting ? 'masada' : ST_TXT[v]}</span></div><div class="txt"></div>`
+    c.innerHTML = `<div class="top">${f ? `<span class="ava" style="background-image:url(img/${r.id}_rest.png);border-color:${r.color}"></span>` : `<span class="ava ini" style="background:${r.color};border-color:${r.color}">${r.person[0]}</span>`}<span class="who"></span><span class="st ${v}">${summoned[r.id] ? 'çağırılıb' : waiting ? 'masada' : ST_TXT[v]}</span></div><div class="txt"></div>`
       + (atWork ? `<svg class="scr" data-id="${r.id}" viewBox="0 0 160 90" preserveAspectRatio="none">${SCREEN[r.id](performance.now() / 1000)}</svg>` : '')
       + timeHtml(r.id);
     const who = c.querySelector('.who'); who.textContent = r.person;
@@ -861,7 +880,7 @@ async function poll() {
   }
 }
 const DEMO_TASKS = { po: 'Növbəti işləri sıralayır', ba: 'Uyğunluq boşluqlarını yoxlayır', da: 'Metrikləri hesablayır', sa: 'API dizaynı',
-  ea: 'Quraşdırma yoxlama siyahısı', dev: 'Kod yazır', qa: 'Testləri işlədir' };
+  ea: 'Quraşdırma yoxlama siyahısı', dev: 'Paketi yazır', app: 'Kod yazır', qa: 'Testləri işlədir' };
 function demoStep() {
   const r = ROLES[Math.floor(Math.random() * ROLES.length)];
   const cur = (demoData[r.id] || {}).state || 'idle';
@@ -896,7 +915,7 @@ const SUMMON_SECONDS = 60;
 const norm = t => t.toLocaleLowerCase('az').replace(/ə/g, 'e').replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ü/g, 'u')
   .replace(/ş/g, 's').replace(/ç/g, 'c').replace(/ğ/g, 'g').replace(/[^a-z0-9 ]/g, ' ');
 const ROLE_WORDS = { po: ['product', 'owner', 'pm', 'menecer'], ba: ['biznes', 'analitik'], da: ['data'], sa: ['solution'],
-  ea: ['enterprise'], dev: ['developer', 'devloper', 'proqramci'], qa: ['qa', 'tester', 'yoxlayici'] };
+  ea: ['enterprise'], dev: ['developer', 'devloper', 'proqramci', 'oracle', 'plsql'], app: ['developer', 'devloper', 'proqramci', 'frontend', 'backend'], qa: ['qa', 'tester', 'yoxlayici'] };
 const ALL_RE = /\bhami|\bher ?kes|\bbutun|\bkomanda|\buşaqlar|\busaqlar/;
 function findAgents(t) {
   const words = t.split(/\s+/);

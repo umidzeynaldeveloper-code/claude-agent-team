@@ -49,6 +49,9 @@ Sadəcə tapşırığı yazın, Claude işin ölçüsünə görə özü bölür:
 ### Təşkilatın öz PL/SQL qaydaları
 `plsql` skill-i ümumi Oracle qaydalarıdır. Öz ad standartınızı, xəta kodlarınızı və sxem qaydalarınızı `.claude\skills\plsql\yerli.md` faylına yazın: Elvin onu işdən əvvəl oxuyur. Bu fayl yalnız sizin kompüterinizdə qalır, `.gitignore`-dadır, repoya qoymayın.
 
+### Komandanın öyrənməsi
+Hər tapşırığın sonunda əsas sessiya yeni, yoxlanmış dərsləri özü yazır: baza qaydalarını `yerli.md`-yə, agentlərin dərslərini `.claude\dersler.md`-yə. Agentlər işdən əvvəl bu faylları oxuyur. İkisi də yalnız sizin kompüterinizdə qalır. Hamıya faydalı ümumi qaydanı Claude agentin MD faylına təklif edir və yalnız siz təsdiqləyəndən sonra yazır. `dersler.md` yoxdursa, ilk dərslə birlikdə yaranır.
+
 ### Baza bloku
 Elvin və Orxanda baza aləti yoxdur, `sqlplus`, `sql`, `psql` kimi klientləri də əmrdən başlada bilmirlər.
 
@@ -72,16 +75,18 @@ node "$HOME\agent-office\ofis.js" --open
 Brauzerdə http://localhost:4777 açılır. Yalnız sizin kompüterinizdə görünür, kənara məlumat göndərmir. Dayandırmaq: Ctrl+C. Rəhbərin adını `config.json`-da `bossName` sətrində dəyişin.
 Mikrofon düyməsini işlətməyin: səsi brauzer öz serverinə göndərə bilər. Əmri yazmaq eyni işi görür.
 
-Komanda boş vaxt masasında oturur, arada həmkarının yanına gedir. Claude-a istənilən tapşırığı yazan kimi hərəkətə keçir:
-- **icrada**: Rauf (PO) tapşırığı rəhbərdən alır, ona əmrdə adını çəkdiyiniz agentlər və Claude-un indiki addımına uyğun rol qoşulur (axtarış: Kamran, SQL faylı: Elvin, başqa kod: Orxan, yoxlama: Nərmin). Bu işi əsas Claude görür, panel onu rol kimi göstərir;
-- **işləyir**: Claude-un həqiqətən işə saldığı agent;
-- **hazırdır**: masasında oturub tapşırıq gözləyən.
+Komanda boş vaxt masasında oturur, arada həmkarının yanına gedir. Claude-a istənilən tapşırığı yazan kimi hərəkətə keçir. Agentin həqiqətən işləyib-işləmədiyi səhnədə görünür:
+- **agent işləyir**: Claude-un həqiqətən işə saldığı agent. Altında yaşıl işıq yanır, böyük yaşıl lövhəsində «İŞLƏYİR» və işə başlayandan keçən vaxt yazılır;
+- **Claude edir** (tünd, kəsik konturlu lövhə): işi agent yox, əsas Claude özü görür, fiqur yalnız rolu göstərir. Rauf (PO) tapşırığı rəhbərdən alır, ona əmrdə adını çəkdiyiniz agentlər və Claude-un indiki addımına uyğun rol qoşulur (axtarış: Kamran, SQL faylı: Elvin, başqa kod: Orxan, yoxlama: Nərmin);
+- **hazırdır** (tünd, kontursuz lövhə): masasında oturub tapşırıq gözləyən.
+
+Səhnənin üstündəki iri sətir də bunu yazır: «İşləyir: Elvin, Kamran», «İndi agent işləmir, Claude özü işləyir» və ya «Hamı tapşırıq gözləyir». Fiquru olmayan agent (məsələn, axtarış üçün) işləyəndə «Köməkçi agent işləyir» görünür. Kartdakı «İşdə» vaxtına yalnız agentlərin işi düşür.
 
 İş bitəndə Rauf rəhbərə hesabata gedir, qalanlar masasında növbəti tapşırığı gözləyir.
 
 Böyük iş başlayanda (Rauf işə düşəndə və ya ən azı 3 agent qoşulanda, iki developer bir sayılır) hamı bir dəfə iclas otağına yığışır, rəhbər iki cümlə deyir və hər kəs masasına qayıdır. Bu yalnız görüntüdür: agent işə salmır, token xərcləmir.
 
-Fiqurlar öz aralarında yalnız real addımlardan danışır ("server.js faylını dəyişdim"). Real addım yoxdursa, susurlar. Zarafatlar yalnız stolüstü futbolda, tək dayananda və rəhbər çağıranda qalır (`dialogs.json`).
+Fiqurlar öz aralarında yalnız real addımlardan danışır ("server.js faylını dəyişdim"). Addımı Claude özü edibsə, söz «Claude: » ilə başlayır. Real addım yoxdursa, susurlar. Zarafatlar yalnız stolüstü futbolda, tək dayananda və rəhbər çağıranda qalır (`dialogs.json`).
 
 Panel Claude-un bu kompüterdəki sessiya qeydlərini oxuyur (agentin rolu, tapşırığın qısa adı, layihənin adı, əmrin vaxtı, əmrdə çəkilən agent adları, faylın adı, işlədilən əmrin qısa izahı və plan addımı). Yazdığınız mesajların və cavabların mətnini göstərmir. Ekranı başqasına göstərəndə nəzərə alın ki, fayl və tapşırıq adları görünür.
 

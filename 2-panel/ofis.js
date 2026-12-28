@@ -141,8 +141,8 @@ function orders(now = Date.now()) {
 const list = d => { try { return fs.readdirSync(d, { withFileTypes: true }); } catch { return []; } };
 const stat = f => { try { return fs.statSync(f); } catch { return null; } };
 
-// "finished" yazılmayan köhnə qeydlər üçün: son cavab tam bitibmi?
-function endedByLog(file, size) {
+// "finished" yazılmayıbsa, son mesaja baxılır: 'done' cavab tam bitib, 'stale' istifadəçi agenti dayandırıb, null hələ işləyir (davam etdirilən agent də)
+function endByLog(file, size) {
   let fd;
   try {
     fd = fs.openSync(file, 'r');
@@ -150,12 +150,13 @@ function endedByLog(file, size) {
     fs.readSync(fd, buf, 0, n, size - n);
     const lines = buf.toString('utf8').split('\n');
     for (let i = lines.length - 1; i >= 0; i--) {
-      if (!lines[i].includes('"assistant"')) continue;
+      if (!/"type":"(user|assistant)"/.test(lines[i])) continue;
       let o; try { o = JSON.parse(lines[i]); } catch { continue; }
-      if (o.type === 'assistant') return !!o.message && o.message.stop_reason === 'end_turn';
+      if (o.type === 'assistant') return o.message && o.message.stop_reason === 'end_turn' ? 'done' : null;
+      if (o.type === 'user') return /^\[Request interrupted/.test(textOf((o.message || {}).content) || '') ? 'stale' : null;      // alətin nəticəsindəki eyni mətn sayılmır
     }
   } catch { /* oxunmadı: bitməmiş say */ } finally { if (fd !== undefined) fs.closeSync(fd); }
-  return false;
+  return null;
 }
 
 function scan(now = Date.now()) {
@@ -174,12 +175,12 @@ function scan(now = Date.now()) {
       const cached = done.get(metaFile);
       if (cached && cached.last === last) { runs.push(cached); continue; }
       let m; try { m = JSON.parse(fs.readFileSync(metaFile, 'utf8')); } catch { continue; }
-      const role = ROLE[m.agentType]; if (!role) continue;
-      const finished = m.finished === true || (ls ? endedByLog(logFile, ls.size) : false);
+      const role = ROLE[m.agentType] || '';      // '' : fiquru olmayan köməkçi agent
+      const end = m.finished === true ? 'done' : ls ? endByLog(logFile, ls.size) : null;
       const proj = ls ? projectOf(logFile) : '';
       const run = { role, sid: s.name, name: String(m.description || 'tapşırıq'), task: (proj ? `[${proj}] ` : '') + String(m.description || 'Tapşırıq').slice(0, 120), start: Math.min(ms.birthtimeMs, ls ? ls.birthtimeMs : Infinity), last,
-        state: finished ? 'done' : now - last > STALE_MS ? 'stale' : 'working' };
-      if (finished) done.set(metaFile, run);
+        state: end || (now - last > STALE_MS ? 'stale' : 'working') };
+      if (end === 'done') done.set(metaFile, run);
       runs.push(run);
     }
   }
@@ -190,7 +191,7 @@ const dur = ms => { const s = Math.max(1, Math.round(ms / 1000)); return s < 60 
 
 function status() {
   const out = {}, runs = scan(), busy = new Set(runs.filter(r => r.state === 'working').map(r => r.sid));
-  for (const r of runs) (out[r.role] = out[r.role] || []).push(r);
+  for (const r of runs) if (r.role) (out[r.role] = out[r.role] || []).push(r);
   for (const role of Object.keys(out)) {
     const all = out[role].sort((a, b) => b.last - a.last);
     const active = all.filter(r => r.state === 'working').sort((a, b) => b.start - a.start);
@@ -205,6 +206,7 @@ function status() {
       facts: all.slice(0, 4).reverse().map(r => (r.state === 'working' ? 'Üzərində işləyirəm: ' : r.state === 'done' ? 'Bitirdim: ' : 'Yarımçıq qaldı: ') + cutTo(r.name, 40)),
     };
   }
+  out._helpers = runs.filter(r => !r.role && r.state === 'working').length;
   // Əmr verilibsə heç kim istirahətdə qalmır: Rauf (PO), adı çəkilənlər və Claude-un indiki addımına uyğun rol tərpənir, qalanlar masada hazır gözləyir.
   // "İşləyir" yalnız həqiqətən işə salınmış agentə yazılır.
   const now = Date.now(), all = orders(now);
@@ -212,16 +214,16 @@ function status() {
   const active = all.filter((o, i) => o.active || (busy.has(o.sid) && all.findIndex(x => x.sid === o.sid) === i));
   const lastOrder = active[0] || all.slice().sort((a, b) => b.end - a.end)[0];
   if (lastOrder) {
-    const o = lastOrder, tagOf = x => x.proj ? `[${x.proj}] ` : '', tag = tagOf(o), takers = new Map([['po', [tag, 'əmri aldı, işi aparır']]]);
+    const o = lastOrder, tagOf = x => x.proj ? `[${x.proj}] ` : '', tag = tagOf(o), takers = new Map([['po', [tag, 'işi aparır']]]);
     for (const x of active) {
-      for (const r of x.roles) if (!takers.has(r)) takers.set(r, [tagOf(x), 'əmrdə adı çəkilib, işə qoşulur']);
+      for (const r of x.roles) if (!takers.has(r)) takers.set(r, [tagOf(x), 'əmrdə adı çəkilib, agenti indi işləmir']);
       for (const [r, s] of Object.entries(x.steps)) if (r === x.lastStep || now - s.t < 20e3) takers.set(r, [tagOf(x), s.label]);
     }
     for (const role of ROLES) {
       const cur = out[role] || {};
       if (cur.state === 'working') continue;
       if (active.length) out[role] = takers.has(role)
-        ? { ...cur, state: 'order', at: new Date(o.start).toISOString(), task: takers.get(role).join('Əmr icra olunur: ') + (active.length > 1 ? ` (+${active.length - 1} əmr)` : '') }
+        ? { ...cur, state: 'order', at: new Date(o.start).toISOString(), task: takers.get(role).join('Claude özü edir: ') + (active.length > 1 ? ` (+${active.length - 1} əmr)` : '') }
         : { ...cur, state: 'ready', at: new Date(o.start).toISOString(), task: 'Masadadır, tapşırığa hazırdır' };
       else if (role === 'po' && o.end > Date.parse(cur.at || 0)) out.po = { ...cur, state: 'report', at: new Date(o.end).toISOString(), report: tag + (o.stale ? 'Əmr yarımçıq qaldı' : `Əmr icra olundu, ${dur(o.end - o.start)}`) };
       else if (now - o.end < GRACE_MS && cur.state !== 'report') out[role] = { ...cur, state: 'ready', at: new Date(o.end).toISOString(), task: 'Masadadır, tapşırığa hazırdır' };
@@ -233,17 +235,16 @@ function status() {
     if (active.length) for (const role of ROLES) if (out[role] && out[role].state !== 'working') delete out[role].facts;
     for (const x of active.length ? active : [o]) for (const f of x.facts) {
       const r = out[f.role] = out[f.role] || { state: 'idle' };
-      (r.facts = r.facts || []).push(active.includes(x) ? f.now : f.was);
+      (r.facts = r.facts || []).push('Claude: ' + (active.includes(x) ? f.now : f.was));      // addımı agent yox, Claude edib
     }
   }
   return out;
 }
 
-// Panelin "masada / kənarda" vaxtı üçün: hər rolun iş aralıqları (paralel işlər birləşdirilir)
+// Panelin "işdə / boş" vaxtı üçün: yalnız işə salınmış agentlərin iş aralıqları (paralel işlər birləşdirilir), Claude-un öz işi sayılmır
 function events() {
   const by = {}, ev = [], iso = t => new Date(t).toISOString();
-  for (const r of scan()) (by[r.role] = by[r.role] || []).push(r);
-  for (const o of orders()) for (const role of new Set(['po', ...o.roles, ...Object.keys(o.steps)])) (by[role] = by[role] || []).push({ start: o.start, last: o.end, state: o.active ? 'working' : 'done' });
+  for (const r of scan()) if (r.role) (by[r.role] = by[r.role] || []).push(r);
   for (const [role, runs] of Object.entries(by)) {
     runs.sort((a, b) => a.start - b.start);
     let cur = null;

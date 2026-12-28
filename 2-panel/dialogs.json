@@ -1,0 +1,1255 @@
+{
+ "_info": "Ofisdəki söhbətlər. Hər söhbət növbə ilə deyilən sətirlərdir (1-ci danışan, 2-ci cavab verir...). {a} — danışanın, {b} — dinləyənin adı. 'haha', 😂, 😄, 🤣 olan sətirdə gülürlər. Söhbətlər hamısı görülməyincə təkrarlanmır. game.* — stolüstü futbol: start/end/draw cüt sətir, goal/concede/talk/save tək sətir; {s} hesabdır. solo.* — tək dayananın öz-özünə dediyi söz: solo.window (pəncərə önündə), solo.tea (mətbəxdə ayaq üstə çay).",
+ "work": [
+  [
+   "Bu gün neçə tapşırıq bağladın?",
+   "Üç dənə, biri qaldı",
+   "Pis deyil 👍"
+  ],
+  [
+   "Stand-up nə vaxtdır?",
+   "Saat 10-da",
+   "Yenə 30 dəqiqə çəkməsin 😅",
+   "haha, ümid edək 😂"
+  ],
+  [
+   "Retro-da nə yazacaqsan?",
+   "Testlər daha tez yazılsın",
+   "Razıyam ✓"
+  ],
+  [
+   "{b}, review-a baxa bilərsən?",
+   "Kofemi bitirim, baxaram ☕",
+   "Sağ ol 🙏"
+  ],
+  [
+   "Pipeline yenə qırmızıdır?",
+   "Yox, artıq yaşıldır ✅",
+   "Əla!"
+  ],
+  [
+   "Bu bug-ı kim tapdı?",
+   "QA, əlbəttə 🕵️",
+   "Onlardan heç nə gizlənmir 😄"
+  ],
+  [
+   "Sənəd yazmağı sevirsən?",
+   "Kod yazmaq daha maraqlıdır 😅",
+   "Amma sənədsiz itərik",
+   "Haqlısan 📚"
+  ],
+  [
+   "Yeni tələblər gəlib",
+   "Yenə? 😅",
+   "Bu dəfə qısadır, söz verirəm",
+   "haha, görək 😂"
+  ],
+  [
+   "Demo nə vaxtdır?",
+   "Cümə axşamı",
+   "Hazır olarıq 💪"
+  ],
+  [
+   "Bu modul çox səliqəli alınıb",
+   "Refaktorinqdən sonra 🙂",
+   "Təbriklər 🎉"
+  ],
+  [
+   "Deadline yaxınlaşır",
+   "Plan var, narahat olma",
+   "Planına inanıram 👍"
+  ],
+  [
+   "Testlər nə qədər çəkir?",
+   "3 dəqiqə",
+   "Kofe üçün tam vaxtdır ☕ haha 😄"
+  ],
+  [
+   "Bu sualı rəhbərə verək?",
+   "Hə, siyahıya yazdım 📝",
+   "Əla"
+  ],
+  [
+   "Prod-a nə vaxt çıxırıq?",
+   "Testlər keçsin, sonra",
+   "Düzgün yanaşma ✓"
+  ],
+  [
+   "Logları oxumaq meditasiya kimidir",
+   "Ya da kabus 😅",
+   "haha 😂"
+  ],
+  [
+   "Bu gün heç bir görüş yoxdur",
+   "Nəhayət, kod yazmaq olar 🎉"
+  ],
+  [
+   "Bu funksiya niyə 300 sətirdir?",
+   "Tarixi səbəblər 😅",
+   "Gəl hissələrə bölək",
+   "Razıyam ✂️"
+  ],
+  [
+   "Review-da 40 şərh var 😱",
+   "Hamısı faydalıdır",
+   "Bilirəm… amma 40! 😂"
+  ],
+  [
+   "Miqrasiya keçdi?",
+   "Hə, problemsiz",
+   "Super 👍"
+  ],
+  [
+   "Yeni kitabxananı sınadın?",
+   "Hə, sürətlidir ⚡",
+   "Lisenziyasına baxdın?",
+   "Baxdım, açıqdır ✓"
+  ],
+  [
+   "Bu ekranın dizaynı gözəldir",
+   "Dizaynerə təşəkkür 🎨"
+  ],
+  [
+   "Bu ay neçə release etdik?",
+   "Dörd",
+   "Rekorddur! 🚀"
+  ],
+  [
+   "Backlog yenə uzanıb",
+   "Prioritetləşdirək",
+   "Ən vacib üç işdən başlayaq 📋"
+  ],
+  [
+   "Hansı branch-dasan?",
+   "feature/hesabat",
+   "Merge-dən əvvəl rebase et 😉"
+  ],
+  [
+   "Kim bu testi söndürüb? 🤨",
+   "Mən yox! 😅",
+   "haha, git blame başqa deyir 😂"
+  ],
+  [
+   "Səhvi yenidən yarada bildin?",
+   "Yalnız cümə günləri 😅",
+   "Klassik! 😂"
+  ],
+  [
+   "Server yükü necədir?",
+   "CPU 20%, rahatdır",
+   "Gözəl 🖥"
+  ],
+  [
+   "Bu gün nə öyrəndin?",
+   "Yeni SQL hiyləsi",
+   "Mənə də göstər 👀"
+  ],
+  [
+   "Sənin kodun həmişə təmiz olur",
+   "Linter sağ olsun 😄"
+  ],
+  [
+   "Bu taskı hissələrə bölək?",
+   "Hə, üç hissə kifayətdir",
+   "Planladım ✓"
+  ],
+  [
+   "Müştəri nə dedi?",
+   "Demo xoşuna gəlib",
+   "Əla xəbərdir 🎉"
+  ],
+  [
+   "Yeni komanda üzvü nə vaxt gəlir?",
+   "Gələn həftə",
+   "Onboarding sənədini yeniləyim 📄"
+  ],
+  [
+   "Bu xəta mesajı heç nə demir",
+   "Daha aydın yazaq",
+   "İstifadəçi üçün yazaq ✍️"
+  ],
+  [
+   "Cache-i təmizlədin?",
+   "Üç dəfə 😅",
+   "Bəlkə problem başqa yerdədir 🤔"
+  ],
+  [
+   "Mənim maşınımda işləyir 😅",
+   "Onda maşınını prod-a göndərək 😂"
+  ],
+  [
+   "Bu sorğu 2 saniyə çəkir",
+   "İndeks əlavə edək",
+   "Artıq 20 ms ⚡"
+  ],
+  [
+   "Release qeydlərini kim yazır?",
+   "Mən yazaram",
+   "Qısa və aydın olsun 📝"
+  ],
+  [
+   "Bu həftə çox iş getdi",
+   "Komanda əla işlədi 💪"
+  ],
+  [
+   "Təhlükəsizlik yoxlaması keçdi?",
+   "Keçdi, kritik heç nə yoxdur",
+   "Əla 🔒"
+  ],
+  [
+   "Bu API-nin sənədi haradadır?",
+   "Wiki-də, yeniləmişəm",
+   "Sağ ol 🙏"
+  ],
+  [
+   "Bu tapşırığa neçə xal verək?",
+   "5",
+   "Mən 3 deyərdim",
+   "5 yazaq, sürpriz olmasın 😄"
+  ],
+  [
+   "Monitorinqdə qəribə sıçrayış var",
+   "Gecə batch işidir",
+   "Aha, normaldır ✓"
+  ],
+  [
+   "Rəhbər hesabatdan razı qaldı",
+   "Zəhmətimiz boşa getmədi 🙂"
+  ],
+  [
+   "Bu gün ən çətin hissə nə idi?",
+   "Adlandırma 😅",
+   "Proqramlaşdırmanın əsl problemi! 😂"
+  ],
+  [
+   "Unit test, yoxsa inteqrasiya?",
+   "İkisi də",
+   "Düzgün cavab ✓"
+  ],
+  [
+   "Bu funksiyanın adı nə olsun?",
+   "processData2",
+   "Yox, yalvarıram 😂"
+  ],
+  [
+   "Həddi koda yazmışam",
+   "Ayara çıxaraq",
+   "Haqlısan, düzəldirəm ⚙️"
+  ],
+  [
+   "Pull request hazırdır",
+   "Baxıram 👀",
+   "Kiçikdir, 5 dəqiqəlik"
+  ],
+  [
+   "Bu gün neçənci kofedir?",
+   "Üçüncü ☕",
+   "Mən də 😅 haha 😂"
+  ],
+  [
+   "Sabah release var",
+   "Rollback planı hazırdır?",
+   "Hazırdır ✓",
+   "Onda rahat yataq 😄"
+  ],
+  [
+   "Bu dəyişiklik nəyi poza bilər?",
+   "Heç nəyi, testlər var",
+   "Testlərə güvənirəm 👍"
+  ],
+  [
+   "Audit jurnalını yoxladın?",
+   "Zəncir tamdır 🔗",
+   "Əla"
+  ],
+  [
+   "Bu səhifə mobildə necə görünür?",
+   "Yoxladım, səliqəlidir 📱",
+   "Super!"
+  ],
+  [
+   "Görüş 5 dəqiqəyə bitdi",
+   "Tarixi gündür! 🎉",
+   "haha 😂"
+  ],
+  [
+   "Yeni ideyam var",
+   "Danış!",
+   "Əvvəl kofe ☕ sonra lövhə"
+  ],
+  [
+   "Bu kodda şərh yoxdur",
+   "Kod özü danışır 😏",
+   "Mənə heç nə demir 😂"
+  ],
+  [
+   "Gecikmə nə qədərdir?",
+   "p99 — 9 ms",
+   "Möhtəşəm ⚡"
+  ],
+  [
+   "Bu tapşırığı kim götürür?",
+   "Mən götürürəm ✋",
+   "Sağ ol!"
+  ],
+  [
+   "Konfiqurasiya dəyişdi?",
+   "Hə, 4 göz ilə təsdiqləndi",
+   "Qayda belədir ✓"
+  ],
+  [
+   "Bu gün çox səmərəli idi",
+   "Telefonu söndürdüm 😄",
+   "Sirrini tapdım! 😂"
+  ]
+ ],
+ "joke": [
+  [
+   "Proqramçı niyə qaranlıq temanı sevir?",
+   "Niyə?",
+   "Çünki işıq bug-ları cəlb edir 🐛",
+   "haha 😂"
+  ],
+  [
+   "Bilirsən iş günü nədir?",
+   "Nədir?",
+   "Yarısı kod, yarısı görüş 😅",
+   "haha 😂"
+  ],
+  [
+   "SQL sorğusu kafeyə girir…",
+   "Sonra?",
+   "İki masaya: 'JOIN ola bilərəm?' 😄",
+   "haha 😂"
+  ],
+  [
+   "Mən bug yazmıram",
+   "Bəs nə yazırsan?",
+   "Gözlənilməz xüsusiyyətlər 😎",
+   "haha 😂"
+  ],
+  [
+   "Kofe olmasaydı nə edərdik?",
+   "Yəqin yatardıq 😴",
+   "haha 😄"
+  ],
+  [
+   "Deploy cümə 17:00-da",
+   "Zarafat edirsən? 😱",
+   "Hə, zarafatdır 😂"
+  ],
+  [
+   "Bu kodu kim yazıb?! 😤",
+   "git blame… sən 😅",
+   "Keçmiş mən 😂"
+  ],
+  [
+   "99 bug var idi…",
+   "Birini düzəltdin?",
+   "İndi 117 bug var 😅",
+   "haha 😂"
+  ],
+  [
+   "Ən yaxşı sənəd hansıdır?",
+   "Kodun özü 😏",
+   "Bunu QA-ya demə 😂"
+  ],
+  [
+   "Bazanı Excel-də saxlayırlar 😱",
+   "Dəhşət! 😂"
+  ],
+  [
+   "'Tez bir dəyişiklik' dedilər",
+   "Nə qədər çəkdi?",
+   "Üç gün 😅",
+   "haha 😂"
+  ],
+  [
+   "Regex yazdım, işləyir",
+   "Necə işlədiyini bilirsən?",
+   "Yox 😂"
+  ],
+  [
+   "Şərhsiz kod…",
+   "Sirli roman kimidir 📖😄"
+  ],
+  [
+   "Nahar fasiləsi var, bug-ın fasiləsi yox 😅",
+   "haha, düz deyirsən 😂"
+  ],
+  [
+   "Bu gün heç bir xəta yoxdur",
+   "Şübhəlidir 🤨",
+   "haha 😂"
+  ],
+  [
+   "Bir sətir dəyişdim",
+   "Və?",
+   "Hər şey işləyir. Niyə — bilmirəm 😂"
+  ],
+  [
+   "Rəhbərə 'az qalıb' dedim",
+   "Nə qədər?",
+   "90% hazırdır, qalan 90% qalıb 😅",
+   "haha 😂"
+  ],
+  [
+   "Kodum ilk dəfədən işlədi",
+   "Təbriklər!",
+   "İndi qorxuram 😅",
+   "haha 😂"
+  ],
+  [
+   "Testlər keçdi",
+   "Hamısı?",
+   "Testləri söndürdüm 😂",
+   "{a}! 😱",
+   "Zarafat, zarafat 😄"
+  ],
+  [
+   "Stack Overflow-suz işləyə bilərəm",
+   "Həqiqətən?",
+   "Yox 😂"
+  ],
+  [
+   "Dünən kod yuxuma girdi",
+   "Bug-lar da? 😱",
+   "Hamısı 😂"
+  ],
+  [
+   "Review-dan keçmək imtahandan çətindir",
+   "haha, xüsusən də QA ilə 😂"
+  ],
+  [
+   "Klaviaturada Ctrl+V qırılıb",
+   "Onda necə işləyirsən? 😱",
+   "Zarafat edirəm 😂"
+  ],
+  [
+   "İki dəfə ölç, bir dəfə deploy et",
+   "Bizdə əksinədir 😅",
+   "haha 😂"
+  ],
+  [
+   "Proqramçının sevimli idmanı?",
+   "Nədir?",
+   "Merge konfliktləri ilə güləş 🤼",
+   "haha 😂"
+  ],
+  [
+   "Bu bug deyil, feature-dur",
+   "Müştəriyə belə deyək? 😄",
+   "haha, yox 😂"
+  ],
+  [
+   "Kompüter yavaşdır",
+   "Yenidən başlatdın?",
+   "IT-nin sevimli sualı 😂"
+  ],
+  [
+   "Mənim ən uzun münasibətim…",
+   "Kiminlə?",
+   "Bu legacy kodla 😅",
+   "haha 😂"
+  ]
+ ],
+ "small": [
+  [
+   "Həftə sonu planın var?",
+   "Dağlara gedirəm 🏔",
+   "Super, şəkil göndər!"
+  ],
+  [
+   "Nahara gedək?",
+   "10 dəqiqəyə 🙂",
+   "Yaxşı, gözləyirəm"
+  ],
+  [
+   "Dünənki matçı izlədin?",
+   "Hə, möhtəşəm idi ⚽",
+   "Son dəqiqə qolu! 😄"
+  ],
+  [
+   "Çay, yoxsa kofe?",
+   "Bu gün çay 🍵",
+   "Mən də çaya keçirəm"
+  ],
+  [
+   "Bayırda hava necədir?",
+   "Külək var 🌬",
+   "Bakı küləyi 😄"
+  ],
+  [
+   "Yeni kitab oxuyursan?",
+   "Hə, elmi fantastika 📚",
+   "Adını yaz, mən də oxuyum"
+  ],
+  [
+   "Məzuniyyət nə vaxtdır?",
+   "Yayda ☀️",
+   "Haraya?",
+   "Hələ seçməmişəm 🌍"
+  ],
+  [
+   "Kofe maşını xarab olub? 😱",
+   "Yox, işləyir ☕",
+   "Ürəyim yerinə gəldi 😅"
+  ],
+  [
+   "Nahar nə yeyək?",
+   "Plov 🍛",
+   "Razıyam!"
+  ],
+  [
+   "Axşam idmana gedirsən?",
+   "Hə, 7-də 💪",
+   "Mən də qoşulum"
+  ],
+  [
+   "Bu musiqi nədir?",
+   "Muğam, sakitləşdirir 🎶",
+   "Gözəldir"
+  ],
+  [
+   "Ofisə yeni bitki gəlib 🌿",
+   "Kim sulayacaq?",
+   "Növbə ilə 😄"
+  ],
+  [
+   "Bu gün tıxac dəhşət idi 🚗",
+   "Metro ilə gəl 🚇",
+   "Sabah elə edəcəm"
+  ],
+  [
+   "Yeni film izlədin?",
+   "Hə, çox maraqlı idi 🎬",
+   "Spoiler vermə! 😄"
+  ],
+  [
+   "Şirniyyat gətirmişəm 🍰",
+   "Nə münasibətlə?",
+   "Sadəcə əhvalım yaxşıdır 😄"
+  ]
+ ],
+ "role": {
+  "po": [
+   [
+    "Sprint hədəfinə çatırıq 📋",
+    "Əla xəbərdir!",
+    "Sabah demo edək"
+   ],
+   [
+    "Backlog-u yenidən sıraladım",
+    "Ən vacib nədir?",
+    "Müştərinin istədiyi hesabat 📊"
+   ],
+   [
+    "Rəhbər yeni prioritet verdi",
+    "Yenə dəyişiklik? 😅",
+    "Bu dəfə kiçikdir 😄"
+   ],
+   [
+    "Hazırlıq faizi artdı 📈",
+    "Neçə oldu?",
+    "Hesabatda yazacam 😉"
+   ],
+   [
+    "{b}, bu tapşırıq neçə günə bitər?",
+    "İki günə",
+    "Planladım ✓"
+   ],
+   [
+    "Gözləyən suallar siyahısı uzanır",
+    "Görüş təyin edək",
+    "Sabah 11-də 📅"
+   ],
+   [
+    "Növbəti sprintə nə götürək?",
+    "Əvvəl bloklananları",
+    "Doğru seçim ✓"
+   ]
+  ],
+  "ba": [
+   [
+    "Tələbləri yenilədim 📝",
+    "Nə dəyişdi?",
+    "İki yeni ssenari"
+   ],
+   [
+    "Köhnə sistemlə müqayisə hazırdır",
+    "Boşluq çoxdur?",
+    "Az qalıb 👍"
+   ],
+   [
+    "İş axını diaqramını çəkdim",
+    "Göstər!",
+    "Paylaşdım 📊"
+   ],
+   [
+    "İstifadəçilərlə görüşdən qayıtdım",
+    "Nə dedilər?",
+    "Daha az klik istəyirlər 😄"
+   ],
+   [
+    "Bu tələb iki cür başa düşülür",
+    "Aydınlaşdıraq",
+    "Sualı yazdım ✓"
+   ],
+   [
+    "Qəbul meyarlarını yazdım",
+    "Ölçülə biləndir?",
+    "Hər biri ✓"
+   ]
+  ],
+  "da": [
+   [
+    "Yeni hesabat hazırdır 📊",
+    "Nə göstərir?",
+    "Səhv həyəcanlar azalır 📉",
+    "Əla!"
+   ],
+   [
+    "Qrafikdə maraqlı trend var",
+    "Hansı?",
+    "Cümə günləri iş artır 📈"
+   ],
+   [
+    "Bu rəqəmlər düz görünmür 🤔",
+    "Mənbəni yoxlayaq",
+    "Dublikat var imiş ✓"
+   ],
+   [
+    "Dashboard-a yeni metrika əlavə etdim",
+    "Hansı?",
+    "Orta cavab müddəti ⏱"
+   ],
+   [
+    "SQL sorğum 2 dəqiqə çəkir 😅",
+    "İndeks lazımdır",
+    "Haqlısan ⚡"
+   ],
+   [
+    "Simulyasiya nəticəsi gəldi",
+    "Yaxşıdır?",
+    "Alertlər 30% az ✓",
+    "Möhtəşəm 🎉"
+   ]
+  ],
+  "sa": [
+   [
+    "Arxitektura sxemi hazırdır 🗺",
+    "Mürəkkəbdir?",
+    "Yox, sadə və aydın"
+   ],
+   [
+    "Yeni API müqaviləsini yazdım",
+    "Versiyalıdır?",
+    "Əlbəttə, v1 ✓"
+   ],
+   [
+    "Bu modul iki yerə bölünməlidir",
+    "Niyə?",
+    "Məsuliyyət qarışıb ✂️"
+   ],
+   [
+    "ADR yazdım, oxu",
+    "Hansı qərar?",
+    "Növbə sistemi seçimi 📄"
+   ],
+   [
+    "İnteqrasiya sxemində bir ox əskikdir",
+    "Hansı?",
+    "Status geri dönüşü 🔄"
+   ],
+   [
+    "Paket strukturunu sadələşdirdim",
+    "Testlər keçir?",
+    "Hamısı ✓"
+   ]
+  ],
+  "ea": [
+   [
+    "Serverlər qaydasındadır 🖥",
+    "Yük necədir?",
+    "Rahatdır 👍"
+   ],
+   [
+    "HA planı hazırdır",
+    "Neçə server?",
+    "İki, yan-yana ✓"
+   ],
+   [
+    "Şəbəkə qaydaları yeniləndi 🔒",
+    "Hər şey açıqdır?",
+    "Yalnız lazım olanlar"
+   ],
+   [
+    "Xərc hesabını çıxardım 💰",
+    "Bahadır?",
+    "Köhnədən çox ucuz 😄"
+   ],
+   [
+    "SSO üçün IT-dən cavab gözləyirəm",
+    "Hələ də? 😅",
+    "Bəli, sabah xatırladacam"
+   ],
+   [
+    "Ehtiyat nüsxə planı hazırdır",
+    "Bərpanı sınadın?",
+    "Dünən, 12 dəqiqə ✓"
+   ]
+  ],
+  "dev": [
+   [
+    "Kod review-dan keçdi 🙂",
+    "Təbriklər 🎉"
+   ],
+   [
+    "Yeni funksiyanı bitirdim",
+    "Testi var?",
+    "Əlbəttə ✓"
+   ],
+   [
+    "Bu bug məni üç saat yordu 😩",
+    "Nə idi?",
+    "Bir hərf səhvi 😅",
+    "haha 😂"
+   ],
+   [
+    "Refaktorinq etdim, 200 sətir azaldı",
+    "Super ✂️"
+   ],
+   [
+    "Build 40 saniyəyə düşdü ⚡",
+    "Necə?",
+    "Paralel testlər 😎"
+   ],
+   [
+    "{b}, bu API-ni sınaya bilərsən?",
+    "Əlbəttə",
+    "Sağ ol 🙏"
+   ],
+   [
+    "UI-da qaranlıq tema hazırdır 🌙",
+    "Gözlərim sənə minnətdardır 😄"
+   ]
+  ],
+  "qa": [
+   [
+    "Bütün testlər yaşıldır ✓",
+    "Əla! 🎉"
+   ],
+   [
+    "Bir bug tapdım 🐛",
+    "Yenə? 😅",
+    "Bu dəfə kiçikdir 😄"
+   ],
+   [
+    "Reqressiya testi bitdi",
+    "Nəticə?",
+    "Hər şey qaydasındadır ✓"
+   ],
+   [
+    "Uçdan-uca ssenari keçdi",
+    "Hamısı?",
+    "Bütün addımlar 💪"
+   ],
+   [
+    "Edge case tapdım 🕵️",
+    "Nə?",
+    "Boş adla sorğu",
+    "Yaxşı tutmusan 👍"
+   ],
+   [
+    "Testlərə 15 yeni hal əlavə etdim",
+    "Hansı hissəyə?",
+    "Hesabatlara 📊"
+   ]
+  ]
+ },
+ "report": [
+  [
+   "Hesabat hazırdır 📄",
+   "Yaxşı iş! 👍"
+  ],
+  [
+   "Tapşırıq bitdi ✓",
+   "Əla, təşəkkürlər 🙂"
+  ],
+  [
+   "Nəticələri gətirdim",
+   "Qısaca de",
+   "Hər şey plan üzrədir 👍",
+   "Gözəl!"
+  ],
+  [
+   "Bir riski bildirmək istəyirəm",
+   "Danış",
+   "Kənar məlumat gecikir",
+   "Mən izləyəcəm ✓"
+  ],
+  [
+   "İş bitdi, testlər keçdi ✓",
+   "Möhtəşəm 🎉"
+  ],
+  [
+   "Bir qərarınız lazımdır",
+   "Nə barədə?",
+   "Prioritet barədə",
+   "Hesabata yaz, baxaram 👍"
+  ],
+  [
+   "Hazırlıq faizi artdı 📈",
+   "Bu xəbəri sevirəm 😄"
+  ],
+  [
+   "Planlaşdırdığımızdan tez bitdi",
+   "Bu, nadir hadisədir 😄",
+   "haha 😂"
+  ]
+ ],
+ "summon": [
+  [
+   "Buyurun? 🙂",
+   "Bir sual var idi…",
+   "Dinləyirəm 👂"
+  ],
+  [
+   "Çağırmışdınız?",
+   "Hə, statusu de",
+   "Hər şey qaydasındadır 👍"
+  ],
+  [
+   "Gəldim 🙂",
+   "Bu gün nə edəcəksən?",
+   "Planım hazırdır 📋"
+  ],
+  [
+   "Buradayam",
+   "Bir dəqiqəlik işim var",
+   "Əlbəttə 🙂"
+  ]
+ ],
+ "time": {
+  "morning": [
+   [
+    "Sabahınız xeyir ☀️",
+    "Sabahın xeyir! Kofe?",
+    "Mütləq ☕"
+   ],
+   [
+    "Erkən gəlmisən",
+    "Sakit vaxtda yaxşı işləyirəm 🙂"
+   ]
+  ],
+  "lunch": [
+   [
+    "Nahar vaxtıdır 🍽",
+    "Bir tapşırığı bitirim, gəlirəm"
+   ],
+   [
+    "Nahara nə var?",
+    "Dolma 😋",
+    "Gedək!"
+   ]
+  ],
+  "evening": [
+   [
+    "Bu gün çox işlədik",
+    "Sabah davam edərik 🌙"
+   ],
+   [
+    "Evə gedirsən?",
+    "Bu task bitsin, sonra 🙂"
+   ]
+  ],
+  "night": [
+   [
+    "Gecə yarısı işləyirik 😅",
+    "Rəhbər də oyaqdır 😄",
+    "haha 😂"
+   ],
+   [
+    "Yatmaq vaxtı deyil?",
+    "Bir test də qalıb 😴"
+   ]
+  ],
+  "friday": [
+   [
+    "Cümədir! 🎉",
+    "Həftəni yaxşı bağladıq 💪"
+   ],
+   [
+    "Cümə günü deploy yoxdur, hə?",
+    "Qızıl qayda! 😄"
+   ]
+  ]
+ },
+ "realReply": [
+  "Əla! 👍",
+  "Maraqlıdır 👀",
+  "Təbriklər 🎉",
+  "Super, sağ ol 🙂",
+  "Yaxşı iş! 💪"
+ ],
+ "game": {
+  "start": [
+   [
+    "{b}, bir oyun? ⚽",
+    "Hazıram! Uduzmağa hazırlaş 😄"
+   ],
+   [
+    "Beş dəqiqəlik fasilə — bir oyun?",
+    "Gəl, beyin dincəlsin 😄"
+   ],
+   [
+    "Dünənki revanşı unutmamışam 😏",
+    "Bu gün də eyni nəticə olacaq 😄"
+   ],
+   [
+    "Qaydalar köhnəsi kimi: 3 qol qalibdir",
+    "Razıyam, başla!"
+   ],
+   [
+    "Bu dəfə yavaş vur, stol yazıqdır 😂",
+    "Söz vermirəm 😄"
+   ],
+   [
+    "Uduzan kofe gətirir ☕",
+    "Onda kofeni sən gətirəcəksən 😄"
+   ],
+   [
+    "Testlər gedənə qədər bir oyun",
+    "Ən yaxşı fasilə budur ⚽"
+   ],
+   [
+    "Qapıçını mən seçirəm",
+    "Hamısı eyni fiqurdur axı 😂"
+   ],
+   [
+    "Bu gün formadayam 💪",
+    "Görək, görək…"
+   ],
+   [
+    "Bir oyun, sonra işə qayıdırıq",
+    "Söz verirəm, yalnız bir oyun 😄"
+   ],
+   [
+    "Topu sən başlat",
+    "Yox, sən başlat, qonaqsan 😄"
+   ],
+   [
+    "Hesabı kim yazır?",
+    "Stolun özü sayır, narahat olma"
+   ]
+  ],
+  "goal": [
+   [
+    "Gooool! ⚽"
+   ],
+   [
+    "Bu dəqiq zərbə idi 🎯"
+   ],
+   [
+    "Qapıçın yatıb 😄"
+   ],
+   [
+    "Bax, belə vururlar! 💪"
+   ],
+   [
+    "Yenə mən! 😎"
+   ],
+   [
+    "Bu qolu çərçivəyə salıb asacağam 😂"
+   ],
+   [
+    "Super! ⚽🔥"
+   ],
+   [
+    "Görmədin də, hə? 😄"
+   ],
+   [
+    "Bu, məşq nəticəsidir 😏"
+   ],
+   [
+    "Bir də belə vurum? 😄"
+   ],
+   [
+    "Top özü qapıya qaçdı 😂"
+   ],
+   [
+    "Klassik! ⚽"
+   ],
+   [
+    "Mən demişdim! 😎"
+   ],
+   [
+    "Bu qol release-dən yaxşı alındı 😄"
+   ],
+   [
+    "Yenə tor titrədi! 🥅"
+   ],
+   [
+    "Tam vaxtında! ⏱️"
+   ],
+   [
+    "Bunu reytinqə yazın 📈"
+   ],
+   [
+    "Bomba! 💥"
+   ],
+   [
+    "İnanılmaz zərbə 🤩"
+   ],
+   [
+    "Hesab artır! 📊"
+   ]
+  ],
+  "concede": [
+   [
+    "Şanslı zərbə idi 😅"
+   ],
+   [
+    "Hesab sayılmaz! 😤"
+   ],
+   [
+    "Gözümü qırpdım, o qədər 😄"
+   ],
+   [
+    "Fiqur sürüşdü 😂"
+   ],
+   [
+    "Yaxşı, bu dəfə sən vurdun"
+   ],
+   [
+    "İsinirəm hələ 😅"
+   ],
+   [
+    "Növbəti mənimdir! 💪"
+   ],
+   [
+    "Ofsayd idi! 😄"
+   ],
+   [
+    "Hakim haradadır? 😂"
+   ],
+   [
+    "Bu stol əyridir 😅"
+   ],
+   [
+    "Revanş olacaq 😤"
+   ],
+   [
+    "Qapıçım yorulub 😄"
+   ],
+   [
+    "Yaxşı oynayırsan, etiraf edim 👏"
+   ],
+   [
+    "Hələ oyun bitməyib!"
+   ],
+   [
+    "Bu bug idi, report edəcəm 😂"
+   ],
+   [
+    "Az qaldı tutum 😩"
+   ]
+  ],
+  "talk": [
+   [
+    "Sürətli oynayırsan 😮"
+   ],
+   [
+    "Topu görmürəm, nə tezdir 😂"
+   ],
+   [
+    "Bu fırlatma qadağandır! 😄"
+   ],
+   [
+    "Hücuma keçirəm ⚔️"
+   ],
+   [
+    "Müdafiə möhkəmdir 🧱"
+   ],
+   [
+    "Bu dəfə qapını qoru 🧤"
+   ],
+   [
+    "Yaxşı ötürmə 👌"
+   ],
+   [
+    "Fiqurları fırlatma! 😄"
+   ],
+   [
+    "Diqqət — zərbə gəlir 💥"
+   ],
+   [
+    "Az qala vururdum 😩"
+   ],
+   [
+    "Bu taktikadır 😏"
+   ],
+   [
+    "Əllərim isindi 💪"
+   ],
+   [
+    "Ortada top ilişdi 😄"
+   ],
+   [
+    "Bu stol məni sevmir 😅"
+   ],
+   [
+    "Yaxşı tutdun 🧤"
+   ],
+   [
+    "Bir saniyə, nəfəs alım 😂"
+   ]
+  ],
+  "end": [
+   [
+    "{s} — qalib mənəm 🏆",
+    "Revanş sabah! 😤"
+   ],
+   [
+    "{s}! Kofe səndən ☕😄",
+    "Yaxşı, yaxşı… südlü olsun?"
+   ],
+   [
+    "Oyun bitdi, {s} 😎",
+    "Növbəti dəfə görəcəksən 😄"
+   ],
+   [
+    "{s} — yaxşı oyun idi 🤝",
+    "Bəli, amma növbəti mənimdir"
+   ],
+   [
+    "Çempion qayıdır! {s} 🏆",
+    "Çempion yox, şanslı 😄"
+   ],
+   [
+    "{s}. Bu gün mənim günümdür 😄",
+    "Sabah mənim günüm olacaq 😤"
+   ],
+   [
+    "{s} — işə qayıdaq?",
+    "Qayıdaq, amma bu bitməyib 😄"
+   ],
+   [
+    "Hesab {s}, protokola yazın 📋",
+    "Protokolu mən yazacağam 😂"
+   ]
+  ],
+  "draw": [
+   [
+    "{s} — heç-heçə 🤝",
+    "Növbəti dəfə qalib bəlli olacaq 😄"
+   ],
+   [
+    "Bərabər bitdi, {s}",
+    "Ədalətli nəticə 😄"
+   ],
+   [
+    "{s}. Vaxt bitdi, heç kim uduzmadı 😄",
+    "Revanşda görərik!"
+   ]
+  ],
+  "save": [
+   [
+    "Tutdum! 🧤"
+   ],
+   [
+    "Keçməz! 🧱"
+   ],
+   [
+    "Qapı bağlıdır 🔒"
+   ],
+   [
+    "Bu qapıdan top keçmir 😎"
+   ],
+   [
+    "Seyv! 🧤"
+   ],
+   [
+    "Yaxşı cəhd idi 😄"
+   ],
+   [
+    "Hələ ki yox 😏"
+   ],
+   [
+    "Qapıçı oyaqdır 👀"
+   ],
+   [
+    "Elə bilirdin keçəcək? 😄"
+   ],
+   [
+    "Divar kimi! 🧱"
+   ]
+  ]
+ },
+ "solo": {
+  "window": [
+   [
+    "Hava nə gözəldir bu gün… ☀️"
+   ],
+   [
+    "Şəhər buradan necə də sakit görünür 🏙️"
+   ],
+   [
+    "Bir dəqiqə gözlərimi ekrandan dincəldim 👀"
+   ],
+   [
+    "O yeni bina nə vaxt tikilib qurtaracaq? 🏗️"
+   ],
+   [
+    "Buludlar yağış gətirəcək, deyəsən 🌧️"
+   ],
+   [
+    "Fikirləşirəm: bu alqoritmi necə sadələşdirim… 🤔"
+   ],
+   [
+    "Pəncərə önündə fikir daha yaxşı gəlir 💡"
+   ],
+   [
+    "Axşam gün batımı buradan əla görünür 🌇"
+   ],
+   [
+    "Tıxac yenə başlayıb aşağıda 🚗"
+   ],
+   [
+    "Bir az nəfəs alım, sonra davam 😌"
+   ],
+   [
+    "Yaxşı ideya tapdım — masaya qayıdanda yazacağam ✍️"
+   ],
+   [
+    "Göy necə də mavidir 💙"
+   ]
+  ],
+  "tea": [
+   [
+    "Bir çay, sonra yenə işə ☕"
+   ],
+   [
+    "Limonlu çay — ən yaxşısı 🍋"
+   ],
+   [
+    "Çay soyumadan içim 😄"
+   ],
+   [
+    "Ayaq üstə bir az dincəlim 🙂"
+   ],
+   [
+    "Bu fincan günün ən yaxşı anıdır ☕"
+   ],
+   [
+    "Peçenye kim gətirib? Əladır 🍪"
+   ],
+   [
+    "Bir az gəzişmək lazım idi 🚶"
+   ],
+   [
+    "Çaydan sonra o testə baxacağam 🧪"
+   ]
+  ]
+ }
+}

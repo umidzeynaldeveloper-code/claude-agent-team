@@ -1,0 +1,42 @@
+{
+  "bossName": "Rəhbər",
+  "agents": {
+    "po": {
+      "person": "Rauf",
+      "title": "Product Owner / PM"
+    },
+    "ba": {
+      "person": "Leyla",
+      "title": "Biznes analitik"
+    },
+    "da": {
+      "person": "Kamran",
+      "title": "Data analitik"
+    },
+    "sa": {
+      "person": "Günay",
+      "title": "Solution arxitekt"
+    },
+    "ea": {
+      "person": "Tural",
+      "title": "Enterprise arxitekt"
+    },
+    "dev": {
+      "person": "Elvin",
+      "title": "Developer"
+    },
+    "qa": {
+      "person": "Nərmin",
+      "title": "QA / yoxlayıcı"
+    }
+  },
+  "agentTypes": {
+    "product-owner": "po",
+    "business-analyst": "ba",
+    "data-analyst": "da",
+    "solution-architect": "sa",
+    "enterprise-architect": "ea",
+    "developer": "dev",
+    "qa-reviewer": "qa"
+  }
+}

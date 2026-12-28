@@ -20,16 +20,28 @@
   header .live { margin-left: auto; font: 500 12px "IBM Plex Mono", monospace; color: var(--muted); }
   .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--wait); margin-right: 6px; vertical-align: middle; }
   .dot.on { background: var(--ok); }
-  main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 340px); gap: 16px; padding: 16px; }
+  /* geniş ekranda ofis bütöv görünür (sürüşdürmədən), kartlar qalan yeri doldurur */
+  main { display: grid; grid-template-columns: min(60vw, calc((100vh - 88px) * .88)) minmax(0, 1fr); gap: 16px; padding: 16px; }
   @media (max-width: 900px) { main { grid-template-columns: minmax(0, 1fr); } }
-  .floor { align-self: start; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #F2F2F0; }
+  .floor { align-self: start; position: sticky; top: 16px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: linear-gradient(var(--surface), var(--floor)); }
+  @media (max-width: 900px) { .floor { position: static; } }
+  #cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 10px; }
+  .order { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); font-size: 13px; color: var(--muted); }
+  .order b { font-size: 16px; color: var(--text); }
+  .order.on { background: var(--brand); border-color: var(--brand); color: #DDEDEA; }
+  .order.on b { color: #fff; }
   svg { display: block; width: 100%; height: auto; }
   .panel { display: flex; flex-direction: column; gap: 8px; }
-  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; cursor: pointer; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px; cursor: pointer; }
+  .card:hover { border-color: var(--muted); }
+  .who { min-width: 0; line-height: 1.3; }
+  .who small { display: block; font-weight: 400; font-size: 12px; color: var(--muted); }
   .card.sel { outline: 2px solid var(--brand); }
   .card .top { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; }
   .card .st { margin-left: auto; font: 500 11px "IBM Plex Mono", monospace; padding: 1px 8px; border-radius: 999px; background: var(--floor); color: var(--muted); }
-  .card .st.working { background: var(--brand); color: #fff; }
+  .card .st { flex: none; }
+  .card .st.working, .card .st.order { background: var(--brand); color: #fff; }
+  .card .st.ready { color: var(--text); }
   .card .st.report { background: var(--accent); color: #1a1a1a; }
   .card .tm { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 2px 12px; font: 500 11px "IBM Plex Mono", monospace; color: var(--muted); }
   .card .tm .tbar { flex-basis: 100%; height: 6px; border-radius: 3px; background: var(--floor); overflow: hidden; margin-bottom: 2px; }
@@ -38,21 +50,21 @@
   .card .txt { font-size: 12px; color: var(--muted); margin-top: 4px; overflow-wrap: anywhere; }
   .ava { width: 44px; height: 44px; border-radius: 50%; flex: none; background: #e9ecea no-repeat center -2px / 150% auto; border: 2px solid var(--line); }
   .legend { font-size: 12px; color: var(--muted); }
-  .scr { display: block; width: 100%; max-width: 200px; aspect-ratio: 16 / 9; margin-top: 6px; border-radius: 4px; border: 3px solid #1b1b1b; background: #111; }
+  .scr { display: block; width: 100%; max-width: 124px; aspect-ratio: 16 / 9; margin-top: 6px; border-radius: 4px; border: 3px solid #1b1b1b; background: #111; }
   button { font: inherit; font-size: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 8px; padding: 4px 10px; cursor: pointer; }
   button:disabled { opacity: .6; cursor: default; }
   .agent { cursor: pointer; }
   .patch { transition: opacity .5s; }
   .pill { fill: rgba(30, 36, 34, .82); }
-  .agent.working .pill { fill: var(--brand); }
+  .agent.working .pill, .agent.order .pill { fill: var(--brand); }
   .agent.report .pill { fill: var(--accent); }
-  .pillTxt { font: 600 19px "IBM Plex Sans", sans-serif; fill: #fff; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+  .pillTxt { font: 600 24px "IBM Plex Sans", sans-serif; fill: #fff; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
   .agent.report .pillTxt { fill: #1a1a1a; }
   .agent.sel .pill { stroke: #fff; stroke-width: 3; }
   .bubble { transition: opacity .3s; pointer-events: none; }
   .bubble rect { fill: #fff; stroke: rgba(0,0,0,.28); stroke-width: 1.5; }
   .bubble path { fill: #fff; }
-  .bubbleTxt { font: 500 22px "IBM Plex Sans", "Segoe UI Emoji", sans-serif; fill: #1a1a1a; text-anchor: middle; dominant-baseline: central; }
+  .bubbleTxt { font: 500 26px "IBM Plex Sans", "Segoe UI Emoji", sans-serif; fill: #1a1a1a; text-anchor: middle; dominant-baseline: central; }
 </style>
 </head>
 <body>
@@ -61,15 +73,16 @@
   <span class="sub">Agentlər real statusa görə hərəkət edir.</span>
   <span class="live"><span id="dot" class="dot"></span><span id="liveTxt">bağlanır…</span></span>
   <button id="micBtn" type="button" title="Səsli əmr: “Elvin, mənə yaxınlaş”, “Hamı yaxınlaşsın”, “Hamı, gedin işləyin”, “Elvin, yerinə qayıt”">🎤 Səsli əmr</button>
-  <input id="cmd" type="text" placeholder="və ya yaz: Elvin, yaxınlaş / Hamı, işləyin" style="font:inherit;font-size:12px;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);min-width:0;width:180px">
+  <input id="cmd" type="text" placeholder="və ya yaz: Elvin, yaxınlaş / Hamı, işləyin" style="font:inherit;font-size:12px;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);min-width:0;width:270px">
   <span id="heard" class="sub"></span>
   <button id="bossBtn" type="button" title="Sınaq: rəhbər otağından mətbəxə gedir və qayıdır">Rəhbər → mətbəx</button>
   <button id="demoBtn" type="button" title="Real status yoxdursa görünüşü sınamaq üçün">Demo</button>
 </header>
 <main>
-  <div class="floor"><svg id="office" viewBox="0 0 1752 2336" role="img" aria-label="Agent ofisi"></svg></div>
+  <div class="floor"><svg id="office" viewBox="0 196 1752 1990" role="img" aria-label="Agent ofisi"></svg></div>
   <aside class="panel">
-    <div class="legend">Masada — işləyir · Rəhbərin otağında — hesabat verir · İstirahət / iclas otağında — boşdur</div>
+    <div class="legend">Hərəkətdə: əmri icra edir · Masada: hazırdır və ya tapşırıq gözləyir · Rəhbərin otağında: tapşırıq alır, hesabat verir</div>
+    <div id="order" class="order" role="status"></div>
     <div id="cards"></div>
   </aside>
 </main>
@@ -80,13 +93,13 @@
 //  back  — ön stulda, arxası bizə; onun monitorunun ekranı bizə görünür, ekranda rolunun işi gedir;
 //  patch — arxa stulda, üzü bizə; səhnənin içində çəkilmiş şəkil (img/w_<id>.png).
 const ROLES = [
-  { id: 'po',  person: 'Rauf',   name: 'Product Owner / PM',  color: '#0D5C55', idle: 0, desk: { type: 'back', x: 512, y: 798, w: 85, screen: [483, 616, 553, 652] } },
-  { id: 'ba',  person: 'Leyla',  name: 'Biznes analitik',     color: '#2F7D6D', idle: 1, desk: { type: 'face', x: 703, bt: 548, w: 95, mon: [665, 585, 732, 610], dv: 611 } },
-  { id: 'da',  person: 'Kamran', name: 'Data analitik',       color: '#4A6FA5', idle: 2, desk: { type: 'back', x: 465, y: 1100, w: 90, screen: [432, 891, 508, 928] } },
-  { id: 'sa',  person: 'Günay',  name: 'Solution arxitekt',   color: '#7A5BA6', idle: 3, desk: { type: 'face', x: 683, bt: 800, w: 103, mon: [639, 852, 713, 883], dv: 884 } },
-  { id: 'ea',  person: 'Tural',  name: 'Enterprise arxitekt', color: '#A0527A', idle: 4, desk: { type: 'patch', x: 428, y: 1190, patch: [350, 1118, 156, 157] } },
-  { id: 'dev', person: 'Elvin',  name: 'Developer',           color: '#B5651D', idle: 5, desk: { type: 'back', x: 628, y: 1535, w: 105, screen: [593, 1284, 681, 1324] } },
-  { id: 'qa',  person: 'Nərmin', name: 'QA / yoxlayıcı',      color: '#5E7D2F', idle: 6, desk: { type: 'face', x: 367, bt: 1580, w: 133, mon: [283, 1689, 389, 1732], dv: 1737 } },
+  { id: 'po',  person: 'Rauf',   name: 'Product Owner / PM',  color: '#0D5C55', desk: { type: 'back', x: 512, y: 798, w: 85, screen: [483, 616, 553, 652] } },
+  { id: 'ba',  person: 'Leyla',  name: 'Biznes analitik',     color: '#2F7D6D', desk: { type: 'face', x: 703, bt: 548, w: 95, mon: [665, 585, 732, 610], dv: 611 } },
+  { id: 'da',  person: 'Kamran', name: 'Data analitik',       color: '#4A6FA5', desk: { type: 'back', x: 465, y: 1100, w: 90, screen: [432, 891, 508, 928] } },
+  { id: 'sa',  person: 'Günay',  name: 'Solution arxitekt',   color: '#7A5BA6', desk: { type: 'face', x: 683, bt: 800, w: 103, mon: [639, 852, 713, 883], dv: 884 } },
+  { id: 'ea',  person: 'Tural',  name: 'Enterprise arxitekt', color: '#A0527A', desk: { type: 'patch', x: 428, y: 1190, patch: [350, 1118, 156, 157] } },
+  { id: 'dev', person: 'Elvin',  name: 'Developer',           color: '#B5651D', desk: { type: 'back', x: 628, y: 1535, w: 105, screen: [593, 1284, 681, 1324] } },
+  { id: 'qa',  person: 'Nərmin', name: 'QA / yoxlayıcı',      color: '#5E7D2F', desk: { type: 'face', x: 367, bt: 1580, w: 133, mon: [283, 1689, 389, 1732], dv: 1737 } },
 ];
 // Ayarlar — config.json (hər kəs özünə uyğun dəyişir): rəhbərin adı, agentlərin adı və vəzifəsi
 const CFG = (() => { try { const x = new XMLHttpRequest(); x.open('GET', 'config.json?ts=' + Date.now(), false); x.send(); return x.status === 200 ? JSON.parse(x.responseText) : {}; } catch (e) { return {}; } })();
@@ -120,16 +133,6 @@ const REPORT = [
   // hamı çağırılanda: əlavə yerlər (qapının yanı, sağ divar, masanın sağ küncü)
   { room: 'boss', x: 1030, y: 630, pose: 'rs' }, { room: 'boss', x: 1400, y: 614, pose: 'rs' }, { room: 'boss', x: 1316, y: 630, pose: 'rep' },
 ];
-// İstirahət zonası dəhlizə açıqdır (divar yoxdur), oturacaqlara önlərindən yaxınlaşırlar
-const IDLE = [
-  { room: 'lounge', x: 1257, y: 1330, pose: 'rest', entry: 1322 },
-  { room: 'lounge', x: 1363, y: 1330, pose: 'rest', entry: 1322, stagger: true },
-  { room: 'lounge', x: 1457, y: 1335, pose: 'rest', entry: 1322 },
-  { room: 'lounge', x: 1395, y: 1150, pose: 'rest', entry: 1160, stagger: true },              // bar stulu (divanın küncü oturmaq üçün yaramır)
-  { room: 'lounge', x: 1187, y: 1150, pose: 'rest', entry: 1160 },              // bar stulu (kreslo şüşə məhəccərin arxasındadır)
-  { room: 'lounge', x: 1254, y: 1150, pose: 'rest', entry: 1160, stagger: true },
-  { room: 'lounge', x: 1323, y: 1150, pose: 'rest', entry: 1160 },
-];
 // Stolüstü futbol: oyun yeri istirahət zonasının cənubunda, şüşə arakəsmənin arxasındadır (dəhlizdən açıqdır).
 // far — stolun arxasında (ayaqları stolun arxasında qalır), near — stolla şüşə arasında. Ortadakı dirəyə düşməsinlər deyə yanlara çəkilib.
 const FOOS = {
@@ -143,8 +146,22 @@ const KITCHEN = Array.from({ length: 8 }, (_, i) => ({ room: 'kitchen', x: 1130 
 // Boş vaxt: üst divardakı böyük pəncərənin önündə (dəhlizin yuxarı ucundan girilir) və mətbəx adasının sol ucunda ayaq üstə
 const WINDOW = [{ room: 'window', x: 790, y: 575, pose: 'win', top: true }, { room: 'window', x: 852, y: 578, pose: 'win', top: true, stagger: true }];
 const TEA = [{ room: 'kitchen', x: 1062, y: 1092, pose: 'st', entry: 1092 }, { room: 'kitchen', x: 1112, y: 1106, pose: 'st', entry: 1106, flip: true, stagger: true }];   // ikincisi güzgü əksi — üz-üzə
-const COFFEE_MS = 2500;
-const SPEED = 230;
+// İclas otağı: rəhbər masanın arxasında, komanda ətrafında. Yalnız görüntüdür, heç bir agent işə salmır.
+const MEET_IN = [[1150, 1560], [1150, 1760]], MEET_EDGE = 1826;
+const meet = (x, y, pose, via, more) => ({ room: 'meeting', x, y, pose, entry: 1560, vias: [...MEET_IN, via], ...more });
+const MEET = {
+  boss: meet(1402, 1872, 'walk', [1150, 1845], { clip: true }),
+  ba: meet(1290, 1872, 'ff', [1150, 1845], { clip: true }), sa: meet(1512, 1872, 'ff', [1150, 1845], { clip: true }),
+  ea: meet(1196, 1985, 'rs', [1150, 1960]), qa: meet(1664, 1985, 'rs', [1150, 2140], { flip: true }),
+  po: meet(1330, 2125, 'rep', [1150, 2140]), da: meet(1440, 2130, 'rep', [1150, 2140]), dev: meet(1550, 2125, 'rep', [1150, 2140]),
+};
+const MEET_LINES = ['Böyük işdir. Əvvəl plan: Rauf, Leyla, Günay', 'Təsdiqdən sonra Elvin yazır, Nərmin yoxlayır. Başladıq!'];
+// Həmkarının masasına gedəndə: stulun solunda, üzü ona durur
+const VISIT = Object.fromEntries(ROLES.map(r => {
+  const d = r.desk, w = d.w || 95;
+  return [r.id, { room: 'visit-' + r.id, host: r, x: d.x - w * 0.9, y: d.type === 'face' ? d.bt + w * 0.45 : d.type === 'back' ? d.y + 6 : d.y + 25, pose: 'rs' }];
+}));
+const SPEED = 230, HURRY = 400;                             // əmr gələndə masaya tələsirlər
 const REPORT_SECONDS = 25;
 const walkH = y => 150 * (1 + (y - 560) * 0.00047);        // perspektiv: önə yaxınlaşdıqca böyüyür
 const NS = 'http://www.w3.org/2000/svg';
@@ -154,7 +171,9 @@ const el = (tag, attrs, parent) => { const n = document.createElementNS(NS, tag)
 const defs = el('defs', {});
 const blur = el('filter', { id: 'soft', x: '-50%', y: '-50%', width: '200%', height: '200%' }, defs);
 el('feGaussianBlur', { stdDeviation: 5 }, blur);
-el('image', { href: 'img/base.jpg', x: 0, y: 0, width: 1752, height: 2336 });
+// binanın konturu: ətrafdakı ağ fon kəsilir
+el('path', { d: 'M338 207L3 1171V2186H1749V1102L1424 207Z' }, el('clipPath', { id: 'clip-base' }, defs));
+el('image', { href: 'img/base.jpg', x: 0, y: 0, width: 1752, height: 2336, 'clip-path': 'url(#clip-base)' });
 const screensLayer = el('g', {});
 const layer = el('g', {});
 
@@ -164,10 +183,11 @@ function makeFigure(id, label, patchBox) {
   const walker = el('g', {}, g);
   const shadow = el('ellipse', { fill: 'rgba(0,0,0,.30)', filter: 'url(#soft)' }, walker);
   const img = el('image', { preserveAspectRatio: 'none' }, walker);
-  const w = 30 + label.length * 15;
   const pill = el('g', {}, g);
-  el('rect', { class: 'pill', x: -w / 2, y: -15, width: w, height: 30, rx: 15 }, pill);
-  el('text', { class: 'pillTxt', x: 0, y: 0 }, pill).textContent = label;
+  const plate = el('rect', { class: 'pill', y: -18, height: 36, rx: 18 }, pill), name = el('text', { class: 'pillTxt', x: 0, y: 0 }, pill);
+  name.textContent = label;
+  const w = (name.getComputedTextLength() || label.length * 14) + 26;
+  plate.setAttribute('x', -w / 2); plate.setAttribute('width', w);
   return { id, label, pillW: w, g, patch, walker, shadow, img, pill, x: 0, y: 0, pose: 'walk', carry: null, path: [], queue: [], t: 0 };
 }
 // pose: walk (yeriyir) | rest (oturub qəhvə içir) | back / face (masada) | seat (səhnə şəkli)
@@ -176,7 +196,7 @@ function draw(f, bob = 0) {
   if (f.patch) f.patch.style.opacity = seated ? 1 : 0;
   f.walker.style.display = seated ? 'none' : '';
   let top;
-  if (seated) top = f.y - walkH(f.y) * 0.5;               // başın üstü
+  if (seated) top = f.desk.patch[1] + 14;               // başın üstü
   else {
     const d = f.desk, kind = f.pose;
     let sprite = kind, W, H, x, y;
@@ -188,19 +208,19 @@ function draw(f, bob = 0) {
     const src = `img/${f.id}_${sprite}.png`;
     if (f.img.getAttribute('href') !== src) f.img.setAttribute('href', src);
     f.img.setAttribute('x', x); f.img.setAttribute('y', y); f.img.setAttribute('width', W); f.img.setAttribute('height', H);
-    if (kind === 'face') f.img.setAttribute('clip-path', `url(#clip-${f.id})`); else f.img.removeAttribute('clip-path');
+    const atTable = !f.path.length && f.loc && f.loc.spot && f.loc.spot.clip;
+    if (kind === 'face') f.img.setAttribute('clip-path', `url(#clip-${f.id})`); else if (atTable) f.img.setAttribute('clip-path', 'url(#clip-meet)'); else f.img.removeAttribute('clip-path');
     const inGame = f.x > 1040 && f.y > 1440 && f.y < 1702;          // oyun yeri: şüşə arakəsmənin arxası
     const mask = inGame ? (f.y < 1600 ? 'm-far' : 'm-game') : null;
     if (mask) { if (f.img.getAttribute('mask') !== `url(#${mask})`) f.img.setAttribute('mask', `url(#${mask})`); } else f.img.removeAttribute('mask');
-    const flip = ((kind === 'rep' || kind === 'rs') && f.x > BOSS_SEAT.x) || (kind === 'st' && f.loc && f.loc.kind === 'spot' && f.loc.spot.flip);
+    const flip = ((kind === 'rep' || kind === 'rs') && f.x > BOSS_SEAT.x && roomOf(f.loc) === 'boss') || (['st', 'rs'].includes(kind) && f.loc && f.loc.kind === 'spot' && f.loc.spot.flip);
     if (flip) f.img.setAttribute('transform', `matrix(-1 0 0 1 ${2 * f.x} 0)`); else f.img.removeAttribute('transform');
-    const sw = kind === 'face' || (inGame && f.y < 1600 && f.x > 1250) ? 0 : kind === 'back' ? 0.36 : 0.42;
+    const sw = kind === 'face' || atTable || (inGame && f.y < 1600 && f.x > 1250) ? 0 : kind === 'back' ? 0.36 : 0.42;
     f.shadow.setAttribute('cx', f.x + 6); f.shadow.setAttribute('cy', f.y - 2); f.shadow.setAttribute('rx', W * sw); f.shadow.setAttribute('ry', sw ? W * 0.13 : 0);
     top = y + (kind === 'back' ? H * 0.12 : 0);
   }
-  // arxası bizə oturanın adı stulun altında — ekranını örtməsin
-  // yan-yana oturanların adları növbə ilə hündür / alçaq — üst-üstə düşməsin
-  f.pillBase = f.pose === 'back' ? f.y + 20 : top - 22 - (!f.path.length && f.loc && f.loc.spot && f.loc.spot.stagger ? 34 : 0);
+  // arxası bizə oturanın adı öz stulunun arxasındadır: ekranını örtmür, qonşu boş stula da aid görünmür
+  f.pillBase = f.pose === 'back' ? top + (f.y - top) * 0.45 : top - 22;
   if (f.pillY !== f.pillBase || !f.pillSpread) { f.pillY = f.pillBase; f.pill.setAttribute('transform', `translate(${f.x} ${f.pillY})`); }
   f.pillSpread = false;
   f.top = top;
@@ -216,8 +236,10 @@ function route(loc, L) {
   if (loc.kind === 'bossSeat') return [[L, BOSS_DOOR.y], BOSS_DOOR.out, BOSS_DOOR.in, ...BOSS_SEAT.via, [BOSS_SEAT.x, BOSS_SEAT.y]];
   const s = loc.spot;
   if (s.room === 'boss') return [[L, BOSS_DOOR.y], BOSS_DOOR.out, BOSS_DOOR.in, [s.x, s.y]];
+  if (s.host) { const a = aisleY(s.host.desk); return [[L, a], [s.x, a], [s.x, s.y]]; }
   if (s.top) return [[L, s.y], [s.x, s.y]];
   const pts = [[L, s.entry], [1045, s.entry]];
+  if (s.vias) pts.push(...s.vias);
   if (s.via) pts.push(s.via);
   pts.push([s.x, s.y]);
   return pts;
@@ -261,14 +283,11 @@ function arrive(f, step) {
   const done = () => { if (step.then) step.then(); next(f); };
   if (step.wait) { f.waiting = true; setTimeout(() => { f.waiting = false; done(); }, step.wait); } else done();
 }
-function want(f, to, kitchenSpot) {                      // statusdan gələn hədəf
+function want(f, to) {                      // statusdan gələn hədəf
   const k = keyOf(to);
   if (f.goalKey === k) return;
-  f.goalKey = k;
+  f.goalKey = k; f.hurry = ordered(f) || !!meeting || roomOf(f.loc || { kind: '' }) === 'meeting';
   const plan = [];
-  const toLounge = to.kind === 'spot' && to.spot.room === 'lounge';
-  const inLounge = f.loc && f.loc.kind === 'spot' && f.loc.spot.room === 'lounge';
-  if (toLounge && f.loc && !inLounge && f.carry !== 'cup') plan.push({ loc: { kind: 'spot', spot: kitchenSpot }, wait: COFFEE_MS, then: () => { f.carry = 'cup'; } });
   plan.push({ loc: to });
   f.queue = plan;
   if (!f.path.length && !f.waiting) next(f);
@@ -276,7 +295,7 @@ function want(f, to, kitchenSpot) {                      // statusdan gələn h�
 
 const figs = {};
 ROLES.forEach((r, i) => {
-  const f = makeFigure(r.id, r.person, r.desk.patch || null); f.lane = lane(i); f.desk = r.desk; f.kitchen = KITCHEN[i];
+  const f = makeFigure(r.id, r.person, r.desk.patch || null); f.lane = lane(i); f.desk = r.desk;
   f.g.addEventListener('click', () => select(r.id));
   figs[r.id] = f;
   const d = r.desk;
@@ -293,6 +312,7 @@ ROLES.forEach((r, i) => {
 });
 const boss = makeFigure('boss', BOSS_NAME, null); boss.lane = lane(7); boss.desk = BOSS_DESK;
 el('path', { 'clip-rule': 'evenodd', d: `M${BOSS_DESK.x - 200} ${BOSS_DESK.bt - 300}H${BOSS_DESK.x + 200}V${BOSS_DESK.dv}H${BOSS_DESK.x - 200}Z M1223.5 470L1228.5 470L1224.4 553L1219.4 553Z` }, el('clipPath', { id: 'clip-boss' }, defs));   // şüşə divarın dirəyi rəhbərin önündədir
+el('rect', { x: 0, y: 0, width: 1752, height: MEET_EDGE }, el('clipPath', { id: 'clip-meet' }, defs));     // masanın arxasında duranın ayaqları görünmür
 // oyun yerindəki şüşə arakəsmənin çərçivəsi (üst tir, orta tir, döşəmə tiri, dirəklər) oradakıların önündədir; stol arxadakının ayaqlarını örtür
 const GLASS = ['M0 1413H1752V1428H0Z', 'M0 1503H1752V1516H0Z', 'M1200 1693H1700V1710H1200Z', 'M1050 1413L1060 1413L1068 1705L1040 1705Z',
   'M1228 1413L1238 1413L1213 1705L1202 1705Z', 'M1397 1413L1408 1413L1369 1705L1357 1705Z', 'M1569 1413L1581 1413L1526 1705L1514 1705Z'];
@@ -307,12 +327,12 @@ settle(boss, { kind: 'bossSeat' }); draw(boss);
 
 let last = performance.now();
 function tick(now) {
-  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  const dt = Math.min(0.25, (now - last) / 1000); last = now;      // ləng kompüterdə də eyni sürətlə yeriyirlər
   const all = [...Object.values(figs), boss];
   for (const f of all) {
     if (!f.path.length) continue;
     const [tx, ty] = f.path[0];
-    const dx = tx - f.x, dy = ty - f.y, dist = Math.hypot(dx, dy), step = SPEED * dt;
+    const dx = tx - f.x, dy = ty - f.y, dist = Math.hypot(dx, dy), step = (f.hurry ? HURRY : SPEED) * dt;
     if (dist <= step) { f.x = tx; f.y = ty; f.path.shift(); } else { f.x += dx / dist * step; f.y += dy / dist * step; }
     f.t += dt;
     if (!f.path.length) { arrive(f, f.step); continue; }
@@ -323,16 +343,16 @@ function tick(now) {
   requestAnimationFrame(tick);
 }
 requestAnimationFrame(tick);
-// rəhbərin otağına çox adam yığışanda adlar üst-üstə düşməsin: aşağıdakı yerində qalır, üstündəki yuxarı sürüşür
+// yan-yana duranda adlar üst-üstə düşməsin: aşağıdakı yerində qalır, üstündəki yuxarı sürüşür
 function spreadPills(all) {
-  const crowd = all.filter(f => f.loc && !f.path.length && roomOf(f.loc) === 'boss' && f.pillBase != null).sort((a, b) => (b === boss) - (a === boss) || b.pillBase - a.pillBase);
+  const crowd = all.filter(f => f.loc && !f.path.length && f.pillBase != null).sort((a, b) => (b === boss) - (a === boss) || (a.pose === 'back') - (b.pose === 'back') || b.pillBase - a.pillBase);
   const placed = [];
   for (const f of crowd) {
     let y = f.pillBase;
     for (let k = 0; k < 8; k++) {
-      const hit = placed.find(p => Math.abs(p.x - f.x) < (p.w + f.pillW) / 2 + 4 && Math.abs(p.y - y) < 32);
+      const hit = placed.find(p => Math.abs(p.x - f.x) < (p.w + f.pillW) / 2 + 4 && Math.abs(p.y - y) < 38);
       if (!hit) break;
-      y = hit.y - 33;
+      y = hit.y - 39;
     }
     placed.push({ x: f.x, y, w: f.pillW });
     if (y !== f.pillY) { f.pillY = y; f.pill.setAttribute('transform', `translate(${f.x} ${y})`); }
@@ -367,45 +387,17 @@ function pickDialog(cat, daily) {
   const i = pick(idx); lastOf[cat] = i; remember(key(i));
   return list[i];
 }
-function timeCat() {
-  const d = new Date(), h = d.getHours();
-  if (h >= 23 || h < 6) return 'time.night';
-  if (d.getDay() === 5 && h >= 15) return 'time.friday';
-  if (h < 11) return 'time.morning';
-  if (h >= 12 && h < 14) return 'time.lunch';
-  if (h >= 18) return 'time.evening';
-  return null;
-}
-// real iş söhbəti: agentin son hesabatından (status.json) — hər hesabat bir dəfə danışılır
-function realTalk(a) {
-  const st = (lastData || {})[a.id] || {}, txt = st.report || st.task || '';
-  const m = txt.match(/^\[([^\]]+)\]\s*(.+)$/s); if (!m || /işə başladı$/.test(m[2])) return null;
-  const k = 'real:' + a.id + ':' + txt.slice(0, 80); if (seen.has(k)) return null;
-  let short = m[2].replace(/[*#_`>]/g, '').replace(/\s+/g, ' ').trim().split(/(?<=[.!?])\s/)[0];
-  if (short.length > 46) short = short.slice(0, 45).replace(/\s\S*$/, '') + '…';
-  remember(k);
-  return [`Bu gün ${m[1]} üzərində işlədim`, 'Nə etdin?', short, pick(DIALOGS.realReply || ['Əla! 👍'])];
-}
-function chatScript(a) {
-  const r = Math.random();
-  if (r < 0.25) { const d = realTalk(a); if (d) return d; }
-  const tc = timeCat();
-  if (tc && r < 0.35) { const d = pickDialog(tc, true); if (d) return d; }
-  if (r < 0.6) { const d = pickDialog('role.' + a.id, true); if (d) return d; }        // rol söhbəti gündə bir dəfə
-  const q = Math.random();
-  return pickDialog(q < 0.6 ? 'work' : q < 0.86 ? 'joke' : 'small');
-}
 const fill = (line, a, b) => line.replace(/\{a\}/g, a.label).replace(/\{b\}/g, b.label);
 const LAUGH = /haha|😂|😄|🤣/;
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const bubbleLayer = el('g', {});
 const everyone = () => [...Object.values(figs), boss];
-const still = f => !f.path.length && f.loc && f.walker.style.display !== 'none';
+const still = f => !f.path.length && f.loc;
 
 function say(f, text, ms) {
   if (!f.bubble) {
     const g = el('g', { class: 'bubble', opacity: 0 }, bubbleLayer);
-    f.bubble = { g, r: el('rect', { rx: 16, height: 40 }, g), tail: el('path', {}, g), t: el('text', { class: 'bubbleTxt' }, g) };
+    f.bubble = { g, r: el('rect', { rx: 16, height: 46 }, g), tail: el('path', {}, g), t: el('text', { class: 'bubbleTxt' }, g) };
   }
   const b = f.bubble;
   b.t.textContent = text;
@@ -416,10 +408,10 @@ function say(f, text, ms) {
 }
 function hush(f) { if (f.bubble) { f.bubble.until = 0; f.bubble.g.setAttribute('opacity', 0); } }
 function placeBubble(f) {
-  const b = f.bubble, x = f.x, y = (f.pillY ?? f.y - 140) - 20;    // ad lövhəsinin üstündə
-  b.r.setAttribute('x', x - b.w / 2); b.r.setAttribute('y', y - 40); b.r.setAttribute('width', b.w);
+  const b = f.bubble, x = Math.max(b.w / 2 + 8, Math.min(1744 - b.w / 2, f.x)), y = (f.pose === 'back' ? f.top + 18 : f.pillY ?? f.y - 140) - 23;    // ad lövhəsinin üstündə
+  b.r.setAttribute('x', x - b.w / 2); b.r.setAttribute('y', y - 46); b.r.setAttribute('width', b.w);
   b.tail.setAttribute('d', `M${x - 9} ${y - 1.5}L${x - 2} ${y + 10}L${x + 7} ${y - 1.5}Z`);
-  b.t.setAttribute('x', x); b.t.setAttribute('y', y - 20);
+  b.t.setAttribute('x', x); b.t.setAttribute('y', y - 23);
 }
 
 function ambient(now) {
@@ -450,44 +442,85 @@ setInterval(() => {
     if (gone || (c.i >= c.script.length && now >= c.next)) {
       convos.splice(k, 1);
       for (const f of [c.a, c.b]) { hush(f); f.chatCool = now + (f === boss ? 3000 : 40000 + Math.random() * 50000); }
-      if (c.b !== boss) nextTry = now + 6000 + Math.random() * 9000;          // söhbətlər arası fasilə
+      if (c.b !== boss) nextTry = now + 30000 + Math.random() * 40000;          // söhbətlər arası fasilə
       continue;
     }
     if (now < c.next || c.i >= c.script.length) continue;
     const sp = c.i % 2 ? c.b : c.a, ls = c.i % 2 ? c.a : c.b, line = c.script[c.i++];
-    hush(ls); say(sp, line, 2400);
+    hush(ls); say(sp, line, Math.max(2400, line.length * 65));
     if (LAUGH.test(line)) { sp.laughUntil = now + 1300; ls.laughUntil = now + 900; }
-    c.next = now + 2800;
-  }
-  for (const f of everyone()) {                             // tək oturan arada qurtum alır
-    if (f.pose !== 'rest' || !still(f) || inConvo(f)) continue;
-    if (!f.nextSip) f.nextSip = now + 3000 + Math.random() * 6000;
-    else if (now > f.nextSip) { f.sipUntil = now + 1500; f.nextSip = now + 7000 + Math.random() * 9000; }
+    c.next = now + Math.max(2800, line.length * 65 + 400);
   }
   if (document.hidden) return;                                // panelə baxan yoxdursa söhbətlər xərclənmir
-  const lounge = convos.some(c => c.b !== boss);              // istirahətdə eyni anda bir söhbət
-  const pool = everyone().filter(f => f !== boss && !f.game && free(f) && still(f) && f.loc.kind === 'spot' && f.loc.spot.room !== 'game').sort(() => Math.random() - 0.5);
+  const lounge = convos.some(c => c.b !== boss);              // masalarda eyni anda bir söhbət
+  const pool = everyone().filter(f => f !== boss && !f.game && free(f) && still(f) && !f.activity && (roomOf(f.loc) === 'boss' || f.loc.kind === 'seat' && isIdle(f))).sort(() => Math.random() - 0.5);
   for (const a of pool) {
     let b = null, script = null;
-    if (a.loc.spot.room === 'boss') {                       // rəhbərin otağında: hesabat və ya çağırış
-      if (free(boss) && still(boss) && boss.loc.kind === 'bossSeat') { b = boss; script = pickDialog(summoned[a.id] ? 'summon' : 'report'); }
+    if (roomOf(a.loc) === 'boss') {                       // rəhbərin otağında: hesabat və ya çağırış
+      if (free(boss) && still(boss) && boss.loc.kind === 'bossSeat') { b = boss; const rep = (lastData[a.id] || {}).report; script = summoned[a.id] || !rep ? pickDialog('summon') : [rep.replace(/^\[[^\]]*\]\s*/, '').slice(0, 60), 'Sağ ol']; }
     } else if (!lounge && now >= nextTry) {
-      b = pool.filter(o => o !== a && o.loc.spot.room !== 'boss' && Math.hypot(o.x - a.x, o.y - a.y) < 280)
+      b = pool.filter(o => o !== a && roomOf(o.loc) !== 'boss' && Math.hypot(o.x - a.x, o.y - a.y) < 280)
               .sort((p, q) => Math.hypot(p.x - a.x, p.y - a.y) - Math.hypot(q.x - a.x, q.y - a.y))[0] || null;
-      if (b) script = chatScript(a);
+      if (b) script = factTalk(a, b);                    // real söz yoxdursa, susurlar
     }
     if (b && script) { script = script.map(l => fill(l, a, b)); convos.push({ a, b, script, i: 0, next: now, ka: keyOf(a.loc), kb: keyOf(b.loc) }); break; }
   }
 }, 250);
 
-// --- boş vaxt: oturub qəhvə içməkdən başqa — kimi pəncərədən çölə baxır, kimi mətbəxdə ayaq üstə çay içir (tək və ya ikilikdə, söhbət edə-edə).
+// --- boş vaxt: hamı masasındadır. Arada biri həmkarının masasına gedib danışır, nadir hallarda pəncərəyə və ya çaya çıxır.
+// Əmr gələndə: Rauf rəhbərdən tapşırığı alır, sonra əmri icra edənlər bir-birinin masasına gedib işi razılaşdırır.
 // Bir müddət sonra yerinə qayıdır. Status dəyişəndə (iş, hesabat) və ya əmr gələndə dərhal gedir.
 const ACTIVITY = { window: WINDOW, tea: TEA };
-let nextAct = performance.now() + 12000 + Math.random() * 15000;
-const loungeIdle = () => Object.values(figs).filter(f => still(f) && !inConvo(f) && !f.game && !f.activity && f.loc.kind === 'spot' && f.loc.spot.room === 'lounge'
-  && f.loc.spot.pose === 'rest' && view(lastData[f.id] || {}) === 'idle' && !summoned[f.id] && !deskOrder[f.id]);
+// Real söhbət: hər kəs yalnız öz son addımını deyir (status.json → facts). Deyiləsi real söz yoxdursa, null.
+const factOf = f => {
+  const l = (lastData[f.id] || {}).facts || [], fresh = l.filter(x => x !== f.lastFact);
+  return f.lastFact = fresh.length ? fresh[fresh.length - 1 - Math.floor(Math.random() * Math.min(3, fresh.length))] : l[l.length - 1] || null;
+};
+function factTalk(a, b) {
+  const x = factOf(a), y = factOf(b);
+  return x && y ? [x, y] : x ? [x, 'Aydındır'] : y ? ['Səndə nə var?', y] : null;
+}
+let nextAct = performance.now() + 15000, nextErrand = 0;
+// yolda olanı dərhal yerinə çatdırır
+function snap(f) {
+  if (!f.path.length) return;
+  const step = f.queue.pop() || f.step;
+  f.queue = []; f.path = []; arrive(f, { loc: step.loc });
+}
+// --- iclas: böyük iş başlayanda bir dəfə. Hamı yığışır, rəhbər iki cümlə deyir, sonra hər kəs masasına qayıdır.
+let meeting = null, metAt = (() => { try { return sessionStorage.getItem('office.met'); } catch (e) { return null; } })();
+function startMeeting(id) {
+  metAt = id; try { sessionStorage.setItem('office.met', id); } catch (e) { /* yaddaş yoxdursa yenilənəndə təkrarlana bilər */ }
+  if (boss.path.length || boss.queue.length || boss.waiting || game) return;
+  meeting = { t0: performance.now(), line: 0, next: 0 };
+  hush(boss); boss.hurry = true;
+  boss.queue = [{ loc: { kind: 'spot', spot: MEET.boss } }]; next(boss);
+}
+function endMeeting() {
+  meeting = null; hush(boss);
+  boss.queue = [{ loc: { kind: 'bossSeat' }, then: () => { boss.hurry = false; } }];
+  if (!boss.path.length) next(boss);
+  render(lastData);
+}
+setInterval(() => {
+  if (!meeting) return;
+  const now = performance.now(), here = f => still(f) && roomOf(f.loc) === 'meeting';
+  if (now < meeting.next) return;
+  if (!meeting.line && !(Object.values(figs).every(here) && here(boss))) {
+    if (now - meeting.t0 < 15000) return;
+    [...Object.values(figs), boss].forEach(snap);
+  }
+  if (meeting.line >= MEET_LINES.length || !here(boss)) return endMeeting();
+  say(boss, MEET_LINES[meeting.line++], 3400); meeting.next = now + 3700;
+}, 250);
+const isIdle = f => view(lastData[f.id] || {}) === 'idle' && !summoned[f.id];
+const ordered = f => ['order', 'working'].includes(view(lastData[f.id] || {}));
+const talk = (a, b, script) => { if (!script) return; hush(a); hush(b); convos.push({ a, b, script: script.map(l => fill(l, a, b)), i: 0, next: performance.now(), ka: keyOf(a.loc), kb: keyOf(b.loc) }); };
+const seated = f => still(f) && f.loc.kind === 'seat';
+function visit(f, host, order) { hush(f); f.activity = { kind: 'visit', spot: VISIT[host.id], host, order, dur: 3000, until: 0 }; render(lastData); }
+const deskIdle = () => Object.values(figs).filter(f => seated(f) && !inConvo(f) && !f.game && !f.activity && isIdle(f) && !deskOrder[f.id]);
 function startActivity(kind, people) {
-  const dur = 35000 + Math.random() * 45000;
+  const dur = 15000 + Math.random() * 15000;
   people.forEach((f, i) => { hush(f); f.carry = 'cup'; f.activity = { kind, spot: ACTIVITY[kind][i], dur, until: 0, solo: people.length === 1 }; });
   render(lastData);
 }
@@ -498,20 +531,31 @@ setInterval(() => {
     if (!a || !still(f) || f.loc.kind !== 'spot' || f.loc.spot !== a.spot) continue;
     if (!a.until) {                                            // yerinə çatdı: vaxt indidən sayılır; təkdirsə arada öz-özünə bir söz deyir
       a.until = now + a.dur;
+      if (a.kind === 'brief' && still(boss) && boss.loc.kind === 'bossSeat' && !inConvo(boss)) talk(boss, f, ['{b}, yeni tapşırıq var', 'Aydındır, başlayırıq 👍']);
+      if (a.kind === 'visit' && seated(a.host) && !inConvo(a.host)) talk(f, a.host, factTalk(f, a.host) || (a.order ? ['Səndə nə var?', 'Hələ mənə iş düşməyib'] : null));
       if (a.solo && Math.random() < 0.6) setTimeout(() => { if (f.activity === a && still(f) && !inConvo(f)) sayPick(f, 'solo.' + a.kind, f, 2600); }, 3000 + Math.random() * 5000);
     } else if (now > a.until && !inConvo(f)) { f.activity = null; f.chatCool = now + 20000; render(lastData); }
   }
-  if (document.hidden || now < nextAct) return;
-  nextAct = now + 25000 + Math.random() * 35000;
+  if (document.hidden || meeting) return;
+  const busy = Object.values(figs).filter(f => seated(f) && ordered(f) && !f.activity && !inConvo(f));
+  if (Object.values(figs).some(ordered)) {                        // əmr icra olunur: daim kimsə hərəkətdədir
+    if (now < nextErrand || !busy.length || Object.values(figs).some(f => f.activity)) return;
+    const f = pick(busy), hosts = Object.values(figs).filter(o => o !== f && seated(o) && !inConvo(o)), team = hosts.filter(ordered);
+    if (hosts.length) { nextErrand = now + 9000 + Math.random() * 6000; visit(f, pick(team.length ? team : hosts), true); }
+    return;
+  }
+  if (now < nextAct) return;
+  nextAct = now + 60000 + Math.random() * 60000;
   const kinds = Object.keys(ACTIVITY).filter(k => !Object.values(figs).some(f => f.activity && f.activity.kind === k));
-  const pool = loungeIdle().sort(() => Math.random() - 0.5);
+  const pool = deskIdle().sort(() => Math.random() - 0.5);
+  if (pool.length >= 2 && Math.random() < 0.9) return visit(pool[0], pool[1], false);
   if (!kinds.length || !pool.length) return;
   startActivity(kinds[Math.floor(Math.random() * kinds.length)], pool.slice(0, pool.length >= 2 && Math.random() < 0.55 ? 2 : 1));
 }, 1000);
 
-// --- stolüstü futbol: boş oturan ikisi arada oynamağa gedir; qol olanda deyinirlər, 3 qola qədər və ya vaxt bitənə qədər.
+// --- stolüstü futbol: boş oturan ikisi nadir hallarda oynamağa gedir; qol olanda deyinirlər, 3 qola qədər və ya vaxt bitənə qədər.
 // İşə çağırılan (status dəyişən) oyunçu dərhal masasına gedir, o biri yerinə qayıdır.
-let game = null, nextGame = performance.now() + 15000 + Math.random() * 20000;
+let game = null, nextGame = performance.now() + 480000 + Math.random() * 420000;      // nadir: 8–15 dəqiqədə bir
 const ballG = el('g', { style: 'display:none' }); svg.insertBefore(ballG, layer);
 const ball = el('circle', { r: 3.8, fill: '#fafafa', stroke: '#2a2a2a', 'stroke-width': 0.9 }, ballG);
 const ROLE_OF = id => ROLES.find(r => r.id === id);
@@ -519,7 +563,7 @@ const sayPick = (f, cat, o, ms = 2300) => { const d = pickDialog(cat); if (d) sa
 function startGame(a, b) {
   game = { a, b, score: [0, 0], on: false, until: 0, bx: 0, by: 0, vx: 0, vy: 0, pause: 0, nextTalk: 0, rod: -1 };
   a.game = 'far'; b.game = 'near';
-  for (const f of [a, b]) { hush(f); f.carry = null; want(f, { kind: 'spot', spot: FOOS[f.game] }, f.kitchen); }
+  for (const f of [a, b]) { hush(f); f.carry = null; want(f, { kind: 'spot', spot: FOOS[f.game] }); }
 }
 function serve(now) {
   Object.assign(game, { bx: (FIELD.x0 + FIELD.x1) / 2, by: (FIELD.y0 + FIELD.y1) / 2, pause: now + 700 });
@@ -529,7 +573,7 @@ function endGame(silent) {
   if (!game) return;
   const g = game, now = performance.now();
   game = null; ballG.style.display = 'none';
-  nextGame = now + 70000 + Math.random() * 90000;
+  nextGame = now + 480000 + Math.random() * 420000;
   for (const f of [g.a, g.b]) { f.game = null; f.chatCool = now + 25000; }
   render(lastData);
   if (!silent) {                                              // qalib danışır, uduzan cavab verir
@@ -590,8 +634,7 @@ function ballTick(now) {
     }
   } else if (now > nextGame && !document.hidden) {           // kim boşdursa və oturubsa, ikisi oynamağa gedir
     nextGame = now + 8000;
-    const idle = Object.values(figs).filter(f => still(f) && !inConvo(f) && !f.activity && f.loc.kind === 'spot' && f.loc.spot.room === 'lounge'
-      && f.loc.spot.pose === 'rest' && view(lastData[f.id] || {}) === 'idle' && !summoned[f.id] && !deskOrder[f.id]).sort(() => Math.random() - 0.5);
+    const idle = deskIdle().sort(() => Math.random() - 0.5);
     if (idle.length >= 2) startGame(idle[0], idle[1]);
   }
   requestAnimationFrame(ballTick);
@@ -690,7 +733,7 @@ function paintScreens() {
   for (const r of ROLES) {
     const f = figs[r.id];
     const at = f.loc && f.loc.kind === 'seat' && !f.path.length;
-    const busy = view(lastData[r.id] || {}) === 'working';
+    const busy = ['working', 'order'].includes(view(lastData[r.id] || {}));
     if (f.screen) { f.screen.style.display = at ? '' : 'none'; if (at) f.screen.innerHTML = busy ? SCREEN[r.id](t) : WAIT_SCREEN(); }
   }
   document.querySelectorAll('svg.scr[data-id]').forEach(s => { s.innerHTML = SCREEN[s.dataset.id](t); });
@@ -703,7 +746,7 @@ function select(id) { selected = selected === id ? null : id; render(lastData); 
 function view(s) {
   const st = s && s.state;
   if (st === 'report' && s.at && (Date.now() - Date.parse(s.at)) / 1000 < REPORT_SECONDS) return 'report';
-  if (st === 'working') return 'working';
+  if (st === 'working' || st === 'order' || st === 'ready') return st;
   return 'idle';
 }
 const reportHolder = {};                                   // hesabat yeri → agent (eyni yerə iki nəfər durmur)
@@ -746,17 +789,27 @@ function timeHtml(id) {
   if (!d) return '';
   const pct = d.desk + d.away ? Math.round(d.desk / (d.desk + d.away) * 100) : 0;
   return `<div class="tm" title="Bu gün, ofisin ilk hadisəsindən bəri"><div class="tbar"><i style="width:${pct}%"></i></div>`
-    + `<span>🪑 Masada ${dur(d.desk)}</span><span>☕ Kənarda ${dur(d.away)}</span>`
-    + `<span class="now">İndi: ${d.atDesk ? 'masada ' + dur(d.cur) : deskOrder[id] ? 'masada, tapşırıq gözləyir' : 'masadan kənarda ' + dur(d.cur)}</span></div>`;
+    + `<span>💼 İşdə ${dur(d.desk)}</span><span>⏳ Boş ${dur(d.away)}</span>`
+    + `<span class="now">İndi: ${d.atDesk ? 'işdə ' + dur(d.cur) : 'tapşırıq gözləyir, ' + dur(d.cur)}</span></div>`;
 }
 loadEvents().then(() => render(lastData)); setInterval(loadEvents, 15000);
 
-const ST_TXT = { working: 'işləyir', report: 'hesabat', idle: 'boşdur' };
-let lastData = {};
+const ST_TXT = { order: 'icrada', ready: 'hazırdır', working: 'işləyir', report: 'hesabat', idle: 'boşdur' };
+let lastData = {}, orderOn = null;
 function render(data) {
   lastData = data || {};
+  const nowOn = ROLES.some(r => ['order', 'working'].includes(view(lastData[r.id] || {})));
+  if (nowOn && orderOn === false && !figs.po.game) figs.po.activity = { kind: 'brief', spot: REPORT[0], order: true, dur: 2500, until: 0 };   // yeni əmr: Rauf rəhbərə gedir
+  orderOn = nowOn;
+  const big = (lastData._order || {}).big;
+  if (big && big !== metAt && !meeting) startMeeting(big);
   const cards = document.getElementById('cards');
   cards.innerHTML = '';
+  const count = v => ROLES.filter(r => view(lastData[r.id] || {}) === v).length, on = count('order') + count('working');
+  const box = document.getElementById('order');
+  box.className = 'order' + (on ? ' on' : '');
+  box.innerHTML = on ? '<b>Əmr icra olunur</b>' + [['working', 'agent işləyir'], ['order', 'icrada'], ['ready', 'masada hazırdır']].filter(([v]) => count(v)).map(([v, t]) => `<span>${count(v)} ${t}</span>`).join('')
+    : '<b>Əmr gözlənilir</b><span>Claude-da tapşırıq yazın, komanda dərhal işə başlayacaq.</span>';
   ROLES.forEach(r => {
     const s = lastData[r.id] || {};
     let v = view(s);
@@ -765,22 +818,27 @@ function render(data) {
     let to;
     if (v === 'report') { const sp = reportSpot(r.id); if (sp) to = { kind: 'spot', spot: sp }; else v = 'idle'; }
     if (v !== 'report') freeReport(r.id);
-    if (v === 'working') to = { kind: 'seat', r };
+    if (meeting) f.activity = null;
+    const atWork = v === 'working' || v === 'order';
+    if (f.activity && (f.activity.order ? !atWork : v !== 'idle' || deskOrder[r.id] || f.game)) f.activity = null;
+    if (atWork || v === 'ready') to = f.activity ? { kind: 'spot', spot: f.activity.spot } : { kind: 'seat', r };
     if (v !== 'idle' && f.game) endGame(true);
-    if (f.activity && (v !== 'idle' || deskOrder[r.id] || f.game)) f.activity = null;
-    if (v === 'idle') to = f.game ? { kind: 'spot', spot: FOOS[f.game] } : deskOrder[r.id] ? { kind: 'seat', r } : f.activity ? { kind: 'spot', spot: f.activity.spot } : { kind: 'spot', spot: IDLE[r.idle] };
+    if (v === 'idle') to = f.game ? { kind: 'spot', spot: FOOS[f.game] } : f.activity ? { kind: 'spot', spot: f.activity.spot } : { kind: 'seat', r };
+    if (meeting) to = { kind: 'spot', spot: MEET[r.id] };
     const waiting = v === 'idle' && deskOrder[r.id] && !f.game;
-    want(f, to, f.kitchen);
+    want(f, to);
     f.g.setAttribute('class', 'agent ' + v + (selected === r.id ? ' sel' : ''));
     const c = document.createElement('div');
     c.className = 'card' + (selected === r.id ? ' sel' : '');
     c.onclick = () => select(r.id);
-    const when = s.at ? new Date(s.at).toLocaleTimeString('az-AZ', { hour: '2-digit', minute: '2-digit' }) : '—';
-    const txt = summoned[r.id] ? 'Sizin çağırışınızla gəlir' : waiting ? 'Sizin əmrinizlə masada oturub — tapşırıq verilməyib, gözləyir' : v === 'report' ? (s.report || '') : v === 'working' ? (s.task || '') : (s.report ? 'Son hesabat: ' + s.report : 'Tapşırıq gözləyir');
-    c.innerHTML = `<div class="top"><span class="ava" style="background-image:url(img/${r.id}_rest.png);border-color:${r.color}"></span><span></span><span class="st ${v}">${summoned[r.id] ? 'çağırılıb' : waiting ? 'masada' : ST_TXT[v]}</span></div><div class="txt"></div>`
-      + (v === 'working' ? `<svg class="scr" data-id="${r.id}" viewBox="0 0 160 90" preserveAspectRatio="none">${SCREEN[r.id](performance.now() / 1000)}</svg>` : '')
-      + `<div class="txt">${when}</div>` + timeHtml(r.id);
-    c.querySelector('.top span:nth-child(2)').textContent = r.person + ' — ' + r.name;
+    const when = s.at ? new Date(s.at).toLocaleTimeString('az-AZ', { hour: '2-digit', minute: '2-digit' }) : '';
+    c.title = when ? 'Son dəyişiklik: ' + when : '';
+    const txt = summoned[r.id] ? 'Sizin çağırışınızla gəlir' : waiting ? 'Sizin əmrinizlə masada oturub — tapşırıq verilməyib, gözləyir' : v === 'report' ? (s.report || '') : atWork || v === 'ready' ? (s.task || '') : (s.report ? 'Son hesabat: ' + s.report : 'Tapşırıq gözləyir');
+    c.innerHTML = `<div class="top"><span class="ava" style="background-image:url(img/${r.id}_rest.png);border-color:${r.color}"></span><span class="who"></span><span class="st ${v}">${summoned[r.id] ? 'çağırılıb' : waiting ? 'masada' : ST_TXT[v]}</span></div><div class="txt"></div>`
+      + (atWork ? `<svg class="scr" data-id="${r.id}" viewBox="0 0 160 90" preserveAspectRatio="none">${SCREEN[r.id](performance.now() / 1000)}</svg>` : '')
+      + timeHtml(r.id);
+    const who = c.querySelector('.who'); who.textContent = r.person;
+    who.appendChild(document.createElement('small')).textContent = r.name;
     c.querySelector('.txt').textContent = txt;
     cards.appendChild(c);
   });
@@ -863,7 +921,7 @@ function command(text) {
     else summoned[r.id] = Date.now() + SUMMON_SECONDS * 1000;
   }
   const names = all ? 'Hamı' : who.map(r => r.person).join(', ');
-  const idle = who.filter(r => view((demo ? demoData : lastData)[r.id] || {}) !== 'working');
+  const idle = who.filter(r => view((demo ? demoData : lastData)[r.id] || {}) !== 'working' && view((demo ? demoData : lastData)[r.id] || {}) !== 'order');
   say(work ? names + ' masaya keçir' + (idle.length ? ' — tapşırıq verilməyənlər (' + idle.map(r => r.person).join(', ') + ') oturub gözləyəcək' : '')
     : names + (back ? ' yerinə qayıdır' : ' sizə yaxınlaşır'));
   render(demo ? demoData : lastData);
@@ -882,9 +940,17 @@ document.getElementById('micBtn').onclick = () => {
   rec.start(); btn.textContent = '⏹ Dinləyir…';
 };
 
+// panel arxa planda qalıbsa (başqa pəncərədə əmr yazırdınız), qayıdanda hamı artıq öz yerindədir
+let hiddenAt = 0;
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { hiddenAt = Date.now(); return; }
+  if (Date.now() - hiddenAt < 3000) return;
+  Object.values(figs).forEach(snap);
+});
+
 render({});
 poll();
-setInterval(poll, 2000);
+setInterval(poll, 1000);
 </script>
 </body>
 </html>

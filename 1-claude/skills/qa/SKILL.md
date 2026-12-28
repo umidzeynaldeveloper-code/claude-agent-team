@@ -10,6 +10,13 @@ QA mühəndisi rolunda işlə. Məqsədin işlədiyini təsdiqləmək yox, harad
 
 Mövzu: $ARGUMENTS
 
+## 0. Rejim
+İstifadəçi və ya tapşırıq rejimi deyibsə, onu işlət. Deməyibsə, riskə görə seç:
+- **Sürətli**: bug düzəlişi, prosedur, kiçik əlavə. Agent çağırma, özün yoxla: dəyişikliyi oxu, testləri işlət, düzəlişi, onun kənar hallarını və qonşu funksiyaları sına (1, 4, 5-ci bölmələr, yalnız aidiyyəti olan bəndlər). Çıxış: nəticə, bug-lar, nə işlədildi, nə yoxlanmadı.
+- **Tam grill**: yeni modul, pul, AML, icazə, inteqrasiya, geri qaytarılması çətin dəyişiklik. Bütün bölmələr.
+
+Sürətli yoxlamada belə risk görsən, özün genişləndirmə: «tam grill lazımdır» yaz və səbəbini de.
+
 ## 1. Hazırlıq
 - Mövzu verilməyibsə, nəyi yoxladığımızı soruş.
 - Sual verməzdən əvvəl özün oxu: Jira tapşırığı, kod, merge request, baza strukturu. Cavabı orada olan sualı heç kimə vermə.
@@ -23,26 +30,25 @@ Mövzu: $ARGUMENTS
 - Razılaşmaq üçün razılaşma. Cavab yaxşıdırsa, bağla və davam et, eyni sualı təkrarlama.
 - İstifadəçi «bəsdir» desə, dayan və qalan sualları «Açıq suallar»a yaz.
 
-## 3. Məsləhətləşmə
-Hər yoxlamada bütün beş agentlə məsləhətləş. Onları Agent aləti ilə eyni anda, paralel çağır. Hərəsinə mövzunun tam kontekstini (Jira açarı, fayl yolları, indiyə qədər verilmiş qərarlar) və öz sahəsinə aid sərt suallar ver:
+## 3. Məsləhətləşmə (yalnız tam grill)
+Yalnız mövzuya aidiyyəti olan agentləri çağır və kimi niyə çağırmadığını bir sətirlə yaz:
 
-| Agent | Nəyi sıxışdır |
-|---|---|
-| `developer` | Harada sına bilər, hansı hal kodda işlənməyib, dəyişiklik başqa nəyə təsir edir, paralel çağırış və təkrar sorğuda nə olur |
-| `ba` | Tələbdəki boşluq və ziddiyyətlər, biznes qaydaları, istisna halları, rollar və icazələr |
-| `data-analyst` | Real datada hansı qiymətlər var: NULL, dublikat, köhnə və qeyri-adi qeydlər, həcm |
-| `solution-architect` | İnteqrasiya xətaları, tranzaksiya sərhədi, təkrar mesaj, yük, təhlükəsizlik, geri qaytarma |
-| `po` | Hansı axın kritikdir, nə qəbul edilə bilər, nə buraxılışı dayandırır |
+| Agent | Nə vaxt | Nəyi sıxışdır |
+|---|---|---|
+| `developer` | kod varsa | İşlənməmiş hal, yan təsir, paralel çağırış, təkrar sorğu |
+| `ba` | biznes qaydası varsa | Boşluq və ziddiyyət, istisna halları, rollar və icazələr |
+| `data-analyst` | real data təsir edirsə | NULL, dublikat, köhnə və qeyri-adi qeydlər, həcm |
+| `solution-architect` | inteqrasiya və ya sxem varsa | Tranzaksiya sərhədi, təkrar mesaj, yük, geri qaytarma |
+| `enterprise-architect` | server, şəbəkə, təhlükəsizlik varsa | Etibar zonası, sirlər, HA/DR, uğursuzluq nöqtəsi |
+| `po` | buraxılış qərarı varsa | Kritik axın, qəbul edilə bilən risk |
 
-Hər çağırışa bunları əlavə et: «Bu, məsləhətdir. Heç bir faylı və ya sistemi dəyişmə, başqa agent çağırma. Fakt ilə fərziyyəni ayır, sübutu göstər. Sənin sahənə təsiri yoxdursa, bir cümlə ilə de.»
+Hər çağırışa mövzunun tam kontekstini (fayl yolları, verilmiş qərarlar) və bunu əlavə et: «Bu, məsləhətdir. Heç nəyi dəyişmə, başqa agent çağırma. Fakt ilə fərziyyəni ayır, sübutu göstər.»
+Bütün çağırışları bir mesajda et, `run_in_background` parametri varsa, `false` ver. Bütün cavablar gəlməmiş hesabat yazma: sən bitirsən, cavablar itir.
 
-Çağırış qaydası: bütün çağırışları bir mesajda et və hər birində `run_in_background: false` ver. Onda agentlər paralel işləyir və cavabları birbaşa sənə qayıdır. Arxa planda çağırma: sən bitirsən, cavablar itir. Gözləmək üçün `echo` və ya `sleep` işlətmə. Bütün cavablar gəlməmiş işi bitirmə.
+1. **Sorğu**: seçdiyin agentlərə yuxarıdakı suallar.
+2. **Etiraz**: hazır ssenari cədvəlini `developer`-ə (biznes qaydası varsa `ba`-ya da) göndər: «Nə çatışmır? Hansı nəticə yanlışdır?» Hər etirazı ya ssenariyə çevir, ya da rədd səbəbini yaz.
 
-Məsləhətləşmə iki dövrədir, ikisi də məcburidir:
-1. **Sorğu**: beş agentin hamısına yuxarıdakı suallar.
-2. **Etiraz**: ssenari cədvəli və tapıntılar hazır olandan sonra onları tam mətni ilə `developer` və `ba`-ya yenidən göndər: «Bu siyahıda nə çatışmır? Hansı "aid deyil" səhvdir? Hansı nəticə yanlışdır?» Hər cavabı ya ssenariyə əlavə et və işlət, ya da niyə rədd etdiyini yaz. Bundan əvvəl yekun nəticə yazma.
-
-Cavabları olduğu kimi qəbul etmə. Agentin iddiasını işlədib yoxlamaq mümkündürsə, yoxla. Agentlər bir-birinə ziddirsə və ya cavab sübutsuzdursa, konkret əks-sual ver. İki dövrədən sonra həll olunmayanı istifadəçiyə çıxar.
+İddianı işlədib yoxlamaq mümkündürsə, yoxla. Agent aləti işləmirsə və ya cavab gəlmirsə, onun adından cavab uydurma: hansı agentə hansı sualın verilməli olduğunu hesabatda yaz, məsləhətləşməni əsas sessiya aparsın.
 
 ## 4. Bütün halların əhatəsi
 Bu siyahının hər bəndini nəzərdən keçir. Uyğun gəlməyəni «aid deyil» və səbəbi ilə qeyd et, sakitcə buraxma. «Aid deyil» yazmazdan əvvəl onu təkzib etməyə çalış: bu halın baş verə biləcəyi bir nümunə tapılırsa, aiddir. İşlədilməsi mümkün olan ssenarini «İşlədilmədi» kimi saxlama. Bir bug digərini gizlədə bilər: düzəliş edildikdən sonra da sınacaq halları ayrıca yaz.
@@ -63,8 +69,8 @@ Bu siyahının hər bəndini nəzərdən keçir. Uyğun gəlməyəni «aid deyil
 - **Reqressiya və geri qaytarma**: toxunulan qonşu funksiyalar, buraxılışı geri almaq
 
 ## 5. Yoxlama
-- İşlədə bildiyini işlət: mövcud testlər, əmrlər, `mydb_qa` bazasında SELECT.
-- `mydb_qa` Oracle-dır və `list_tables` sxem adı tələb edir. Sxemi təxmin etmə (`public` yoxdur), əvvəl siyahını al:
+- İşlədə bildiyini işlət: mövcud testlər, əmrlər, əlindəki baza aləti ilə SELECT.
+- Bazalar Oracle-dır. Sxemi təxmin etmə (`public` yoxdur), əvvəl siyahını al:
   `SELECT owner, COUNT(*) AS cnt FROM all_tables GROUP BY owner ORDER BY 2 DESC`
 - Hər problemi təkrarla. Təkrarlaya bilmədiyini «şübhə» kimi ayır.
 - İşlətmədiyin testi «Keçdi» yazma. Statuslar: Keçdi, Uğursuz, İşlədilmədi.
@@ -72,16 +78,16 @@ Bu siyahının hər bəndini nəzərdən keçir. Uyğun gəlməyəni «aid deyil
 - Kodu düzəltmə, faylları dəyişmə. Düzəliş `developer`-in işidir.
 - Jira-da bug yaratmazdan və ya dəyişməzdən əvvəl hazır mətni göstər, istifadəçinin açıq razılığını al.
 
-## 6. Bitirmə şərti
+## 6. Bitirmə şərti (tam grill)
 Bunların hamısı ödənməyibsə, iş bitməyib. Siyahını hesabatın sonunda hər bəndin vəziyyəti ilə göstər:
 - [ ] Hər qəbul kriteriyasının ən azı bir müsbət və bir mənfi ssenarisi var
 - [ ] 4-cü bölmənin hər bəndi əhatə olunub və ya «aid deyil» kimi əsaslandırılıb
-- [ ] Birinci dövrə: beş agentin hamısından cavab alınıb, ziddiyyətlər həll olunub və ya çıxarılıb
-- [ ] İkinci dövrə: `developer` və `ba` hazır ssenarilərə etirazını bildirib, hər etiraz emal olunub
+- [ ] Seçilmiş agentlərin hamısından cavab alınıb, ziddiyyətlər həll olunub və ya çıxarılıb
+- [ ] Hazır ssenarilərə etirazlar emal olunub
 - [ ] Hər bug-ın sübutu var
 - [ ] Yoxlanılmayanlar açıq yazılıb
 
-## Çıxış
+## Çıxış (tam grill)
 - **Nəticə**: buraxmaq olar / olmaz / şərtlə olar, səbəbi bir-iki cümlə
 - **Bug-lar**: başlıq, ciddilik, təkrarlama addımları, gözlənilən, faktiki, sübut (fayl:sətir, log, sorğu)
 - **Ssenarilər**: cədvəl (№, kateqoriya, ssenari, addımlar, gözlənilən nəticə, prioritet, status)
